@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ctrl Self</title>
+<meta name="claude:search" content="Ctrl Self is a Hebrew mobile web app for teens to get to know their body, brain and strengths. It has a quiet mode with big no-words message cards and body tools, a capacity battery, a short interactive brain lab, strength cards, jokes, social scenarios, a guided choice-based talk, an idea notebook and a short guided tour of its features. Dark navy screens with soft coloured tiles, installable to a phone home screen.">
+<meta name="theme-color" content="#0f1a26">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Ctrl Self">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0f1a26;--sf:#182636;--sf2:#20324a;--ink:#eaf0f5;--mu:#9fb2c4;--ln:#2b3d52;--ac:#8fd3c7;--warm:#f0c27a;
+--g:#2f4f46;--b:#2d4560;--a:#5d4a2c;--p:#45395c;--t:#2b5156;--s:#2a3b50;--r:#5a3a3c}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:17px/1.55 Rubik,"Segoe UI",Arial,sans-serif;overflow-x:clip;min-height:100dvh;
+padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+main{max-width:760px;margin:0 auto;padding:12px 16px 120px}
+h1{font-size:clamp(32px,8vw,44px);line-height:1.05;margin:6px 0 4px;font-weight:800;letter-spacing:-.5px}
+h2{font-size:26px;line-height:1.15;margin:4px 0 6px;font-weight:700}
+h3{font-size:19px;margin:22px 0 8px;font-weight:700}
+p{margin:6px 0 12px}
+.mu{color:var(--mu)}.sm{font-size:14px}
+.top{display:flex;align-items:center;gap:10px;min-height:56px}
+.top .sp{flex:1}
+.ib{width:46px;height:46px;border-radius:14px;border:1px solid var(--ln);background:var(--sf);display:grid;place-items:center;flex:none}
+svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.logo{display:flex;align-items:center;gap:12px;margin:10px 0 18px}
+.logo .mk{width:56px;height:56px;border-radius:16px;background:#1f3d44;color:var(--ac);display:grid;place-items:center}
+.logo .mk svg{width:34px;height:34px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tile{border:0;border-radius:20px;padding:16px 16px 14px;text-align:start;min-height:118px;display:flex;flex-direction:column;gap:6px;color:var(--ink);text-decoration:none}
+.tile b{font-size:18px;font-weight:700;line-height:1.2}
+.tile span{font-size:14px;color:#d1dbe5;opacity:.85}
+.tile.w{grid-column:1/-1;min-height:84px;flex-direction:row;align-items:center;gap:14px}
+.tile.w div{display:flex;flex-direction:column}
+.quiet-t{background:#35626a;box-shadow:0 0 0 2px #4d838c inset}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:18px;padding:16px;margin:12px 0}
+.btn{min-height:48px;border-radius:14px;border:1px solid var(--ln);background:var(--sf2);padding:10px 16px;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-align:center}
+.btn.pr{background:var(--ac);color:#0d2229;border-color:transparent;font-weight:700}
+.btn.gh{background:transparent}
+.btn.bl{width:100%}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.list{display:flex;flex-direction:column;gap:10px}
+.opt{width:100%;min-height:56px;border-radius:16px;border:1px solid var(--ln);background:var(--sf);padding:12px 16px;text-align:start;display:flex;align-items:center;gap:12px}
+.opt.on{border-color:var(--ac);background:#1e3a40}
+.opt .ck{width:24px;height:24px;border-radius:8px;border:2px solid var(--mu);flex:none;display:grid;place-items:center}
+.opt.on .ck{background:var(--ac);border-color:var(--ac);color:#0d2229}
+.opt .ck svg{width:16px;height:16px;stroke-width:3}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;border-radius:999px;border:1px solid var(--ln);background:var(--sf);padding:8px 16px}
+.chip.on{background:var(--ac);color:#0d2229;border-color:var(--ac);font-weight:500}
+input[type=text],textarea{width:100%;font-size:16px;background:#0c1520;border:1px solid var(--ln);border-radius:12px;padding:12px;min-height:48px}
+textarea{min-height:110px;resize:vertical}
+input[type=range]{width:100%;accent-color:var(--ac);height:36px}
+.big-msg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.big-msg button{min-height:92px;border-radius:18px;border:0;background:var(--sf2);font-size:19px;font-weight:700;padding:12px;line-height:1.25}
+.fab{position:fixed;inset-inline-start:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:20;border:0;border-radius:999px;background:#35626a;color:#fff;min-height:56px;padding:0 20px 0 16px;display:flex;align-items:center;gap:8px;font-weight:700;box-shadow:0 6px 24px #0008}
+.ov{position:fixed;inset:0;z-index:50;background:var(--bg);overflow:auto;padding:calc(16px + env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom))}
+.ov[hidden],.fab[hidden]{display:none}
+.show{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:#f6f1e7;color:#14202c;margin:-16px;padding:24px}
+.show p{font-size:clamp(34px,10vw,64px);line-height:1.15;font-weight:800;margin:0 0 24px;white-space:pre-line}
+.show small{font-size:15px;opacity:.6}
+.cocoon{position:fixed;inset:0;background:#05090e;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:40px;color:#4b6274;z-index:60}
+.orb{width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,#3f7f86 0,#1d3d45 55%,transparent 72%);animation:br 10s ease-in-out infinite}
+@keyframes br{0%,100%{transform:scale(.6);opacity:.55}40%{transform:scale(1.15);opacity:1}}
+.dotz{position:relative;width:100%;height:60vh;max-height:460px}
+.dotz i{position:absolute;width:44px;height:44px;border-radius:50%;background:var(--warm);animation:mv 14s ease-in-out infinite;box-shadow:0 0 30px #f0c27a88}
+@keyframes mv{0%{top:10%;left:5%}25%{top:70%;left:40%}50%{top:15%;left:82%}75%{top:75%;left:60%}100%{top:10%;left:5%}}
+.ring{width:200px;height:200px;margin:20px auto;position:relative}
+.ring svg{width:200px;height:200px;transform:rotate(-90deg)}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:44px}
+.feel{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.feel button{border:1px solid var(--ln);background:var(--sf);border-radius:14px;min-height:76px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-size:13px;padding:6px 2px}
+.feel i{width:22px;height:22px;border-radius:50%}
+.feel button.on{border-color:var(--ac);background:#1e3a40}
+.bat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;justify-items:center;margin:12px 0}
+.bat figure{margin:0;text-align:center;width:100%;max-width:150px}
+.cell{position:relative;height:190px;border:5px solid #8094a8;border-radius:22px;padding:7px;display:flex;align-items:flex-end}
+.cell::before{content:"";position:absolute;top:-16px;left:50%;width:46px;height:12px;margin-left:-23px;background:#8094a8;border-radius:6px 6px 0 0}
+.cell i{display:block;width:100%;border-radius:12px;transition:height .3s}
+.cell b{position:absolute;inset:0;display:grid;place-items:center;font-size:36px;font-weight:800;text-shadow:0 2px 8px #000a}
+.bar{height:18px;border-radius:9px;background:#0c1520;overflow:hidden;display:flex}
+.bar i{height:100%}
+.chat{display:flex;flex-direction:column;gap:10px}
+.bub{max-width:86%;padding:12px 14px;border-radius:18px;line-height:1.45}
+.bub.bot{background:var(--sf2);align-self:flex-start;border-start-start-radius:6px}
+.bub.me{background:#2f5d63;align-self:flex-end;border-start-end-radius:6px}
+.world{position:relative;width:min(100%,420px);aspect-ratio:1;margin:28px auto 48px}
+.world button{position:absolute;width:30%;aspect-ratio:1;border-radius:50%;border:0;transform:translate(50%,-50%);font-weight:700;font-size:15px;color:#13202b;line-height:1.15;padding:6px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.world button small{font-weight:400;font-size:12px}
+.world .me{width:34%;background:#557187;color:#fff;font-size:26px}
+.steps{display:flex;flex-direction:column;gap:6px}
+.step{border-radius:16px;padding:12px 14px}
+.arrow{text-align:center;color:var(--mu);line-height:1}
+.tbl{width:100%;border-collapse:collapse;font-size:15px}
+.tbl td,.tbl th{padding:9px 6px;border-bottom:1px solid var(--ln);text-align:start;vertical-align:top}
+.tbl th{color:var(--mu);font-weight:500}
+.prog{display:flex;gap:6px;margin:10px 0}
+.prog i{flex:1;height:5px;border-radius:3px;background:var(--ln)}
+.prog i.on{background:var(--ac)}
+.item{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--ln)}
+.item>div{flex:1}
+.x{border:0;background:none;color:var(--mu);width:44px;height:44px;display:grid;place-items:center}
+.note{font-size:14px;color:var(--mu);border-inline-start:3px solid var(--warm);padding-inline-start:10px;margin:14px 0}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ac);color:#0d2229;padding:10px 18px;border-radius:999px;font-weight:700;z-index:80;transition:opacity .3s}
+.joke{min-height:150px;display:grid;place-items:center;text-align:center;font-size:22px;font-weight:700;line-height:1.35}
+.ans{color:var(--warm);font-size:20px;text-align:center;min-height:30px}
+.tour{min-height:100%;display:flex;flex-direction:column;max-width:560px;margin:0 auto}
+.tour .tic{width:84px;height:84px;border-radius:24px;display:grid;place-items:center;margin:18px 0 14px}
+.tour .tic svg{width:44px;height:44px}
+.tour h2{font-size:30px}
+.tour ul{padding-inline-start:20px;margin:8px 0 14px}.tour li{margin:6px 0}
+.tour .tip{background:var(--sf);border-radius:14px;padding:12px 14px;font-size:15px;color:var(--mu)}
+.tour .nav{margin-top:auto;padding-top:20px;display:flex;gap:10px}
+.tour .nav .btn{flex:1}
+.dots{display:flex;gap:6px;justify-content:center;margin:14px 0 4px}
+.dots i{width:8px;height:8px;border-radius:50%;background:var(--ln)}.dots i.on{background:var(--ac);width:22px;border-radius:4px}
+.offer{display:flex;align-items:center;gap:12px;background:#1e3a40;border:1px solid #2f5d63;border-radius:18px;padding:12px 14px;margin:0 0 14px}
+.offer div{flex:1}
+@media(prefers-reduced-motion:reduce){.orb,.dotz i{animation:none}.cell i{transition:none}}
+@media(max-width:380px){.big-msg{grid-template-columns:1fr}.tile{min-height:104px}}
+</style>
+</head>
+<body>
+<main id="app"><p class="mu">טוען…</p></main>
+<button class="fab" id="fab" data-go="quiet" aria-label="רגע של שקט"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 9v6M14 9v6"/></svg>רגע של שקט</button>
+<div class="ov" id="ov" hidden></div>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ic={
+back:'<path d="M9 6l6 6-6 6"/>',home:'<path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/>',
+brain:'<path d="M9.5 3.5A3 3 0 0 0 6.6 6 3.2 3.2 0 0 0 4 11a3.2 3.2 0 0 0 1.2 5.3A3 3 0 0 0 9 20.5a2.8 2.8 0 0 0 3-1.5V5a2.8 2.8 0 0 0-2.5-1.5zM14.5 3.5A3 3 0 0 1 17.4 6 3.2 3.2 0 0 1 20 11a3.2 3.2 0 0 1-1.2 5.3A3 3 0 0 1 15 20.5a2.8 2.8 0 0 1-3-1.5"/>',
+gem:'<path d="M6 3h12l4 6-10 12L2 9zM2 9h20M12 21 8 9l4-6 4 6z"/>',
+smile:'<circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01"/>',
+bulb:'<path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/>',
+users:'<circle cx="9" cy="8" r="4"/><path d="M2 21v-1a6 6 0 0 1 12 0v1M16 4a4 4 0 0 1 0 8M22 21v-1a6 6 0 0 0-4-5.7"/>',
+chat:'<path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-6.4A8 8 0 1 1 21 12z"/>',
+sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+compass:'<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/>',
+battery:'<rect x="2" y="7" width="17" height="10" rx="2"/><path d="M22 11v2M6 10v4"/>',
+pause:'<circle cx="12" cy="12" r="9"/><path d="M10 9v6M14 9v6"/>',
+gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/>',
+target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+check:'<path d="M5 12l5 5 9-10"/>',x:'<path d="M6 6l12 12M18 6 6 18"/>',plus:'<path d="M12 5v14M5 12h14"/>',
+heart:'<path d="M12 20s-7-4.4-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.6-9 9-9 9z"/>',
+star:'<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',
+search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>',
+hand:'<path d="M7 11V6a2 2 0 0 1 4 0v4M11 9V4a2 2 0 0 1 4 0v6M15 8a2 2 0 0 1 4 0v6a7 7 0 0 1-7 7h-1a6 6 0 0 1-5-3l-3-5a2 2 0 0 1 3-2l2 2"/>',
+help:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17h.01"/>',
+copy:'<rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/>'
+};
+const I=(n,cls='')=>`<svg class="i ${cls}" viewBox="0 0 24 24" aria-hidden="true">${ic[n]||''}</svg>`;
+
+/* ---------- storage ---------- */
+const KEY='ctrlself.v1';
+const DEF={name:'',toolLog:[],feel:[],str:[],world:{people:[],interests:[],dreams:[],places:[],matters:[]},myJokes:[],jokeFav:[],moments:[],glim:[],ideas:[],events:[],units:{},touch:{},msgs:[],tasks:[],
+helpCard:'כשאני נעול:\n• בבקשה לא לשאול אותי שאלות עכשיו.\n• אפשר לשבת לידי בשקט.\n• אם אני מסמן שכן, חיבוק חזק עוזר לי.\n• אחר כך, כשאני מוכן, אפשר לדבר.',
+contacts:'',path:{}};
+let S;
+try{S=Object.assign(JSON.parse(JSON.stringify(DEF)),JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){S=JSON.parse(JSON.stringify(DEF))}
+for(const k in DEF.world)if(!Array.isArray(S.world[k]))S.world[k]=[];
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const stamp=()=>{const d=new Date();return{ts:d.getTime(),d:d.toLocaleDateString('he-IL')}};
+const toast=t=>{const e=document.createElement('div');e.className='toast';e.textContent=t;document.body.append(e);setTimeout(()=>{e.style.opacity=0;setTimeout(()=>e.remove(),300)},1600)};
+const buzz=p=>{try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
+const copy=async t=>{try{await navigator.clipboard.writeText(t);toast('הועתק')}catch(e){toast('לא הצלחתי להעתיק')}};
+
+/* ---------- content ---------- */
+const MSGS=['אני לא יכול לדבר כרגע','אני רוצה שתישאר לידי','אני צריך להיות קצת לבד','בבקשה אל תשאל אותי שאלות','אני רוצה עזרה אבל לא יודע איך','אני לא יודע מה קרה לי','אפשר לחבק אותי','בבקשה לא לגעת בי עכשיו'];
+const TOOLS=[
+{id:'feet',t:'רגליים על הרצפה',d:'ללחוץ את כפות הרגליים לרצפה ולהרגיש כמה היא יציבה.'},
+{id:'dot',t:'לעקוב אחרי הנקודה',d:'רק לעקוב בעיניים אחרי נקודה שזזה לאט. בלי לחשוב.',vis:'dot'},
+{id:'hands',t:'לפתוח ולסגור ידיים',d:'לסגור אגרופים חזק, ולפתוח לאט. שוב ושוב.'},
+{id:'see',t:'5 דברים שאני רואה',d:'למצוא בחדר 5 דברים בצבע אחד, או 5 דברים עגולים.'},
+{id:'pillow',t:'לחץ בכרית',d:'לחבק כרית גדולה חזק, או ללחוץ עליה בשתי הידיים.'},
+{id:'wall',t:'לדחוף קיר',d:'לעמוד מול קיר ולדחוף אותו בכל הכוח, 10 שניות. ולשחרר.'},
+{id:'ball',t:'לחיצה ושחרור',d:'ללחוץ על כדור לחץ או כרית קטנה, ולשחרר.'},
+{id:'wrap',t:'מעטפת אישית',d:'להתעטף בשמיכה חזק, כמו פקעת. מקום מוגן ונעים.'},
+{id:'self',t:'עיסוי עצמי',d:'ללחוץ בעדינות עם הידיים על הזרועות או על הירכיים, מלמעלה למטה.'},
+{id:'move',t:'תנועה קלה',d:'ללכת קצת, להתנדנד, או לקפוץ במקום. מה שמתאים לגוף עכשיו.'},
+{id:'sound',t:'צליל או שיר נעים',d:'לשים שיר או רעש רקע שבחרת מראש, באוזניות.'},
+{id:'cocoon',t:'הפקעת',d:'מסך כהה עם אור שנושם לאט. אפשר להניח את הטלפון ליד.',vis:'cocoon'}];
+const FEEL=[['רגוע','#6fae93'],['קצת','#a9b86a'],['בינוני','#d7a24f'],['הרבה','#c6735a'],['מאוד מאוד','#6f7fae']];
+const STR=['יצירתיות','חוש צדק','אכפתיות','אומץ','סקרנות','חוש הומור','נאמנות','התמדה','תשומת לב לפרטים','יכולת מעשית','אהבת ידע','חשיבה עצמאית','יכולת טכנולוגית','רגישות לאחרים'];
+const TWO=[['חוש צדק מפותח','קושי לשאת חוסר צדק'],['רצון לעשות דברים היטב','רגישות לכישלון ולביקורת'],['רגישות לאחרים','פגיעות מדברים שאחרים אומרים'],['התמדה','קושי לוותר כשמשהו לא מסתדר'],['חשיבה עצמאית','קושי לקבל עמדה שאינה מובנת לי'],['מחויבות לערכים','קושי לשאת התנהגות שמנוגדת להם']];
+const WORLD=[['strengths','הכוחות שלי','#a9c7b3',50,7],['people','האנשים שלי','#afc2dc',85,27],['interests','מה שמעניין אותי','#cdbde0',85,73],['dreams','החלומות שלי','#e0c79d',50,93],['places','המקומות שלי','#a9cdd0',15,73],['matters','מה שחשוב לי','#dfb9ae',15,27]];
+const MOM=['שמעתי משהו שאהבתי','משהו הצחיק אותי','עזרתי למישהו','היה לי כיף עם מישהו','הייתי במקום נעים','היה לי רגע של שקט','הצלחתי במשהו','עשיתי משהו שאני אוהב','גיליתי משהו מעניין'];
+const JOKES=[
+['למה המתכנת לא יוצא מהמקלחת?','כי על הבקבוק כתוב: חפוף, שטוף, חזור.'],
+['כמה מתכנתים צריך כדי להחליף נורה?','אף אחד. זו בעיית חומרה.'],
+['למה הפיל לא משתמש במחשב?','כי הוא מפחד מהעכבר.'],
+['מה אמר המחשב כשהיה לו קר?','שכחתי לסגור את ה־Windows.'],
+['מה אמר קיר אחד לקיר השני?','ניפגש בפינה.'],
+['למה ספר המתמטיקה תמיד עצוב?','כי יש לו המון בעיות.'],
+['יש 10 סוגים של אנשים בעולם.','אלה שמבינים בינארי, ואלה שלא.'],
+['מה אמר אפס לשמונה?','איזו חגורה יפה!'],
+['למה מתכנתים מבלבלים בין ליל כל הקדושים לחג המולד?','כי Oct 31 == Dec 25.'],
+['מה ההבדל בין באג לפיצ׳ר?','התיעוד.'],
+['למה המחשב הלך לרופא?','כי היה לו וירוס.'],
+['למה הרובוט לקח חופש?','הוא היה צריך לטעון את עצמו.']];
+const EV=[['ביקורת','לא רואים כמה אני משתדל, או שאני לא מספיק טוב'],['חוסר צדק','לא מבינים אותי, ואין לי דרך להגן על עצמי'],['תסכול','אני רוצה שמשהו יקרה ולא מצליח לגרום לו לקרות'],['מריבה','אני לא מצליח להסביר את עצמי או לשנות את המצב'],['משימה קשה','מצפים ממני למשהו שאני לא מסוגל לעשות כרגע'],['עייפות','אין לי מספיק כוח למה שדורשים ממני']];
+const PATH=[['הינעלות ובכי','המילים והקשר הישיר אינם זמינים','#2d4560'],['התכנסות והגנה','שמיכות, מיטה, שקט, הפניית מבט','#2d4560'],['ויסות תחושתי','לחץ עמוק ומגע צפוי','#45395c'],['חזרה הדרגתית לזמינות','פחות בכי, התרככות גופנית','#5d4a2c'],['חזרה לקשר','אפשרות לקרבה, חיבוק ופעילות משותפת','#2f4f46'],['עיבוד החוויה','אפשרות עתידית, לא בהכרח מיידית','#2a3b50']];
+const TOUCH=['מגע קל','לחץ עמוק','חיבוק','התעטפות בשמיכה','לחיצה על כרית','מוזיקה שקטה','רעש לבן או גשם','אור עמום','הליכה או תנועה','נדנוד'];
+
+/* ---------- lab units ---------- */
+const UNITS=[
+{q:'איך הגוף יודע אם בטוח כאן?',s:[
+'למערכת העצבים יש גלאי פנימי שסורק כל הזמן את מה שקורה מסביב ובתוך הגוף: קולות, פרצופים, טון דיבור, עייפות, רעב.',
+'הגלאי הזה עובד מהר מאוד, לפעמים לפני שהמחשבה המודעת בכלל שמה לב. בגלל זה אפשר להרגיש "משהו לא בסדר" בלי לדעת למה.',
+'לכל אחד יש גלאי קצת אחר. מה שמרגיש מסוכן לאדם אחד יכול להרגיש רגיל לאחר. אין פה נכון ולא נכון.'],w:'detector'},
+{q:'האם הגוף יכול להחליט לפני המוח החושב?',s:[
+'לפי מודל אחד שנקרא התיאוריה הפולי־וגאלית, הגוף עובר בין שלושה מצבים עיקריים.',
+'המצבים האלה הם לא "טוב" ו"רע". כל אחד מהם הוא דרך של הגוף לשמור עלינו.',
+'חשוב לדעת: זה מודל, דרך לחשוב ולהבין, ולא תיאור מדויק של המוח. מדענים עדיין מתווכחים על חלקים ממנו.'],w:'states'},
+{q:'למה לפעמים קשה לנו למצוא מילים?',s:[
+'כשהגוף נכנס למצב של עומס גדול או הינעלות, החלקים במוח שעוזרים לנו לדבר, להסביר ולתכנן עובדים פחות טוב.',
+'זה לא שאין לך מה להגיד. זה שהדרך מהגוף למילים חסומה זמנית.',
+'בגלל זה ב"רגע של שקט" יש משפטים מוכנים שאפשר להראות. אפשר לשנות אותם ולהוסיף משלך, ככה שבפעם הבאה הם כבר יחכו.'],w:'words'},
+{q:'למה אותה משימה מרגישה אחרת בימים שונים?',s:[
+'תחשוב על הגוף כמו מחשב: יש משאבים זמינים, ויש תהליכים שרצים ותופסים אותם.',
+'כשהעומס גדול מהמשאבים, המערכת נתקעת. זה לא באג באופי שלך. זו חשבון של כוח מול עומס.',
+'נסה את הסימולטור. אחר כך יש שלושה סיפורים קצרים.'],w:'sim'},
+{q:'איך מגע, תנועה וקולות משפיעים עלינו?',s:[
+'מגע, לחץ, תנועה, צלילים ואור נכנסים ישר לגלאי הבטיחות, בלי לעבור דרך מילים.',
+'אבל לכל אדם יש העדפות אחרות. מה שמרגיע אחד יכול להציף אחר. וזה יכול גם להשתנות לפי המצב.',
+'בוא נעשה ניסוי: סמן מה נעים לך. התשובות נשמרות בפרופיל שלך, ואפשר לשנות אותן תמיד.'],w:'touch'},
+{q:'למה אנשים מסוימים גורמים לנו להרגיש בטוח?',s:[
+'מערכות עצבים "מדברות" זו עם זו: טון קול רגוע, נוכחות שקטה ופנים מוכרות יכולים לעזור לגוף להירגע. זה נקרא ויסות משותף.',
+'זה עובד גם בלי מילים. לפעמים מספיק שמישהו פשוט יושב לידך.',
+'מי האנשים שלך? אפשר לכתוב אותם במפה של "העולם שלי".'],w:'people'},
+{q:'למה המוח משלים מידע שחסר לו?',s:[
+'המוח לא אוהב חורים. כשחסר לו מידע, הוא משלים אותו מהר, לפעמים עם הניחוש הכי מפחיד.',
+'למשל: חבר לא עונה להודעה. המוח יכול להשלים "הוא כועס עליי", למרות שיש עוד הרבה הסברים אפשריים.',
+'כשמוצאים עוד הסברים, יש גם יותר דרכים להגיב. אפשר להתאמן על זה במעבדה החברתית.'],w:'social'},
+{q:'איך חוזרים לעצמנו אחרי רגע קשה?',s:[
+'חזרה אחרי הינעלות היא לא מתג. היא דרך, עם תחנות.',
+'זו השערה ראשונה למסלול שלך. בכל תחנה אפשר לכתוב מה עוזר לך בה.',
+'אין צורך לעבור את כל התחנות, ולא תמיד באותו סדר.'],w:'path'},
+{q:'מה נותן לנו כוח ואנרגיה?',s:[
+'כמו שיש דברים שמעוררים את גלאי הסכנה, יש גם רגעים קטנים שמעוררים תחושת ביטחון, הנאה וחיבור. קוראים להם Glimmers.',
+'משאבים יכולים להיות פנימיים (כישרונות, ידע), גופניים (תנועה, מנוחה), בין־אישיים (אנשים), סביבתיים (מקומות, מוזיקה) ומשאבי משמעות (תחומי עניין, ערכים).',
+'כל רגע טוב שמסמנים מוסיף לספרייה האישית שלך.'],w:'glim'},
+{q:'מה גיליתי על עצמי?',s:['כאן מתאסף כל מה שגילית עד עכשיו באפליקציה. זה לא מבחן. זה תיק העבודות שלך.'],w:'summary'}];
+
+/* ---------- social ---------- */
+const SOC=[
+{t:'הודעה שלא נענתה',s:'שלחת לחבר טוב הודעה עם רעיון למשחק חדש שפיתחת. החבר קרא את ההודעה, אבל לא עונה כבר כמה שעות.',ex:['החבר עסוק במשהו אחר','הוא לא יודע מה לענות','הרעיון לא מעניין אותו','הוא מתכנן לענות מאוחר יותר','הוא שכח','משהו אחר שאנחנו לא יודעים'],ac:['לחכות עד מחר','לשאול בקלילות "ראית?"','לדבר איתו על זה כשנפגשים','לעבוד על המשחק בינתיים']},
+{t:'משחק בלי לקרוא לך',s:'בהפסקה, החברים התחילו משחק בלי לקרוא לך.',ex:['לא שמו לב שלא הייתי שם','חשבו שאני עסוק','זה התחיל באופן ספונטני','הם לא רוצים אותי','משהו אחר'],ac:['להצטרף ולשאול "אפשר?"','לחכות לסיבוב הבא','לספר לחבר אחד שזה הציק לי','לעשות משהו אחר שאני אוהב']},
+{t:'"לא מצחיק"',s:'סיפרת בדיחה, וחבר אמר "לא מצחיק".',ex:['הוא באמת לא הבין אותה','הוא במצב רוח רע','הוא מחזיר לי בדיחה','הוא לא אוהב סוג כזה של הומור','הוא רוצה תשומת לב'],ac:['לצחוק על זה','לספר בדיחה אחרת','לשמור אותה לחבר שיאהב','לשאול "באמת?" עם חיוך']},
+{t:'החוקים השתנו',s:'באמצע משחק, חבר שינה את החוקים, ואתה בטוח שזה לא הוגן.',ex:['הוא חשב שזה יהיה כיף יותר','הוא לא זכר את החוקים','הוא רצה לנצח','הוא לא ידע שזה מפריע לי'],ac:['להגיד בשקט מה לא הוגן לדעתי','להציע לבחור חוקים ביחד','לקחת הפסקה קצרה','לוותר הפעם ולדבר על זה אחר כך']},
+{t:'כאילו כלום לא קרה',s:'אחרי ויכוח עם חבר, למחרת הוא מתנהג כאילו כלום לא קרה.',ex:['הוא כבר לא כועס','הוא לא יודע איך לדבר על זה','הוא מחכה שאני אתחיל','בשבילו זה לא היה גדול'],ac:['לזרום ולשחק כרגיל','להגיד "אתמול היה לא נעים לי"','לשאול אם הכל בסדר','לחכות ולראות']}];
+
+const STORIES=[
+{t:'המשימה של עידו',s:'עידו חזר הביתה אחרי יום ארוך. הוא עייף, ומחר יש לו מבחן. כשהוא פותח את המחברת, הוא מרגיש שאין שום סיכוי שיצליח ללמוד את כל החומר.',o:['אין לו מספיק כוח כרגע','המשימה נראית לו גדולה מדי','הוא מפחד שלא יצליח','אולי כמה דברים ביחד'],r:'כל התשובות אפשריות. שים לב: המשימה לא השתנתה, הכוח שלו השתנה. עידו יכול להקטין את המשימה (רק עמוד אחד), או לטעון כוח קודם (אוכל, מנוחה קצרה).'},
+{t:'השחייה של נועה',s:'נועה בדרך כלל אוהבת שחייה. היום, אחרי ויכוח בבוקר, היא לא רוצה ללכת.',o:['אין לה כוח כרגע','הוויכוח עוד יושב לה בגוף','היא כבר לא אוהבת שחייה','כמה דברים ביחד'],r:'ויכוח בבוקר יכול להמשיך לתפוס משאבים כל היום, כמו תהליך שרץ ברקע. זה לא אומר שהיא הפסיקה לאהוב שחייה.'},
+{t:'החדר של יונתן',s:'יונתן בנה משחק במחשב שלוש שעות ולא הרגיש עייף. אחר כך ביקשו ממנו לסדר את החדר עשר דקות, וזה הרגיש בלתי אפשרי.',o:['הוא עצלן','משימה מעניינת נותנת כוח','משימה משעממת שואבת יותר כוח','הוא כבר השתמש בכל הכוח שלו'],r:'הרבה אנשים חושבים "עצלן", אבל זה כמעט אף פעם לא כל הסיפור. משימות שמעניינות אותנו טוענות אותנו, ומשימות משעממות עולות הרבה יותר כוח ממה שנראה מבחוץ.'}];
+
+/* ---------- views ---------- */
+const hdr=(title,back='home')=>`<div class="top"><button class="ib" data-go="${back}" aria-label="חזרה">${I('back')}</button><div class="sp"></div><button class="ib" data-go="home" aria-label="מסך הבית">${I('home')}</button></div>${title?`<h2>${title}</h2>`:''}`;
+const opt=(on,txt,a,v,extra='')=>`<button class="opt${on?' on':''}" data-a="${a}" data-v="${esc(v)}" ${extra}><span class="ck">${on?I('check'):''}</span><span>${txt}</span></button>`;
+
+const HOME=[
+['strengths','הכוחות שלי','לגלות מה יש בי','gem','var(--g)'],['lab','מעבדת המוח','איך הגוף והמוח עובדים?','brain','var(--b)'],
+['jokes','משחקי מילים','חידות, הומור ובדיחות','smile','var(--p)'],['ideas','רעיונות ויצירה','לחשוב, להמציא ולבנות','bulb','var(--a)'],
+['talk','בוא נדבר','על כל מה שמעניין אותי','chat','var(--t)'],['social','המעבדה החברתית','לחקור את העולם האנושי','users','var(--s)'],
+['tools','ארגז הכלים שלי','דברים שעוזרים לי','compass','#304a43'],['good','דברים שעושים לי טוב','רגעים, אנשים ומקומות','sun','#584a33']];
+
+const V={};
+V.home=()=>`
+<div class="top"><div class="sp"></div><button class="ib" data-a="tour" aria-label="סיור קצר באפליקציה">${I('help')}</button><button class="ib" data-go="setup" aria-label="הגדרות והורים">${I('gear')}</button></div>
+<div class="logo"><div class="mk">${I('target')}</div><div><h1>Ctrl Self</h1><div class="mu">${S.name?esc(S.name)+', ':''}להכיר. לגלות. להתפתח.</div></div></div>
+${S.tourSeen?'':`<div class="offer">${I('compass')}<div><b>חדש כאן?</b><br><span class="sm mu">סיור קצר של דקה על מה יש באפליקציה</span></div><button class="btn pr" data-a="tour">לסיור</button><button class="x" data-a="tourno" aria-label="לא עכשיו">${I('x')}</button></div>`}
+<div class="grid">
+${HOME.map(([g,t,s,i,c])=>`<a class="tile" href="#${g}" style="background:${c}">${I(i)}<b>${t}</b><span>${s}</span></a>`).join('')}
+<a class="tile w" href="#toomuch" style="background:#2a3d55">${I('battery')}<div><b>זה נהיה יותר מדי</b><span>אפשר להקטין את העומס</span></div></a>
+<a class="tile w quiet-t" href="#quiet">${I('pause')}<div><b>רגע של שקט</b><span>בלי שאלות. בלי מילים.</span></div></a>
+</div>`;
+
+/* quiet */
+V.quiet=()=>{
+const msgs=[...S.msgs,...MSGS];
+const fav=favTools().slice(0,4);
+return `${hdr('')}
+<div class="big-msg" style="margin-top:4px">${msgs.map((m,i)=>`<button data-a="show" data-v="${esc(m)}" style="background:${['#2d4560','#2f4f46','#45395c','#5d4a2c'][i%4]}">${esc(m)}</button>`).join('')}</div>
+<h3>משהו לגוף</h3>
+<div class="list">
+<button class="opt" data-a="cocoon">${I('pause')}<span><b>הפקעת</b><br><span class="mu sm">מסך כהה. אור שנושם לאט.</span></span></button>
+${fav.map(t=>`<button class="opt" data-a="tool" data-v="${t.id}">${I('hand')}<span><b>${esc(t.t)}</b><br><span class="mu sm">${esc(t.d)}</span></span></button>`).join('')}
+<button class="btn gh bl" data-go="tools">כל הכלים</button>
+</div>
+<h3>כשמישהו לידי</h3>
+<button class="opt" data-a="helpcard">${I('heart')}<span><b>להראות: מה עוזר לי</b><br><span class="mu sm">כרטיס למבוגר שלידך</span></span></button>
+<div style="height:16px"></div>
+<button class="btn pr bl" data-a="after">סיימתי</button>
+<p class="note">צריך עזרה מאדם עכשיו? ער״ן: 1201 (גם בצ׳אט). חירום: מד״א 101, משטרה 100.</p>`};
+
+/* too much */
+let bat={p:S.lastBat?.p??35,l:S.lastBat?.l??75},reason=null;
+const REASONS={
+'אני עייף מדי':['לטעון כוח לפני שמתחילים: לאכול משהו, לשתות, לנוח 10 דקות.','לשאול: האם זה חייב להיות היום?'],
+'אני לא יודע איך להתחיל':['לפרק את המשימה לצעדים קטנים מאוד.','הצעד הראשון צריך להיות קטן עד מצחיק: "לפתוח את המחברת".'],
+'יש יותר מדי דברים לעשות':['לבחור רק דבר אחד לעכשיו.','לכתוב את כל השאר ברשימה, כדי שהמוח יוכל להניח אותם.'],
+'אני מפחד שלא אצליח':['להגדיר "מספיק טוב" במקום "מושלם".','לזכור: לנסות זה כבר צעד.'],
+'אני צריך עזרה':['לבחור מישהו אחד לפנות אליו.','אפשר להראות לו את המשפט: "אני צריך עזרה לפרק את זה".'],
+'אני לא יודע למה זה קשה':['זה בסדר לא לדעת.','לבדוק את הסוללה למעלה, ולנסות קודם משהו לגוף.']};
+V.toomuch=()=>`${hdr('זה נהיה יותר מדי')}
+<p class="mu">לא חייבים לעשות את הכל בבת אחת.</p>
+<div class="card"><b>כמה כוח יש לי כרגע?</b>
+<div class="bat">
+<figure><div class="cell"><i id="bp" style="height:${bat.p}%;background:#d6ad6a"></i><b id="bpt">${bat.p}%</b></div><figcaption>הכוח שלי</figcaption></figure>
+<figure><div class="cell"><i id="bl" style="height:${bat.l}%;background:#839dbd"></i><b id="blt">${bat.l}%</b></div><figcaption>העומס עליי</figcaption></figure>
+</div>
+<label class="sm" for="rp">הכוח שיש לי</label><input type="range" id="rp" min="0" max="100" step="5" value="${bat.p}">
+<label class="sm" for="rl">כמה המצב דורש ממני</label><input type="range" id="rl" min="0" max="100" step="5" value="${bat.l}">
+<p id="batmsg" style="font-weight:700;margin-top:10px"></p>
+<div class="row"><button class="btn" data-go="tools">קצת מנוחה</button><button class="btn" data-a="split">להקטין את המשימה</button><button class="btn" data-a="show" data-v="אני צריך עזרה&#10;לפרק את זה לחלקים קטנים">לקבל עזרה</button></div>
+<p class="sm mu" style="margin-top:10px">הסוללה היא דימוי שעוזר להבין את החוויה, לא מדד פיזיולוגי אמיתי.</p></div>
+<h3>מה הכי מתאים עכשיו?</h3>
+<div class="list">${Object.keys(REASONS).map(k=>`<button class="opt${reason===k?' on':''}" data-a="reason" data-v="${k}"><span>${k}</span></button>${reason===k?`<div class="card" style="margin:0">${REASONS[k].map(x=>`<p>${x}</p>`).join('')}</div>`:''}`).join('')}</div>
+<h3>מפרק המשימות</h3>${splitter()}`;
+function splitter(){
+const t=S.tasks[0];
+if(!t)return `<div class="card" id="splitc"><label for="tn">מה המשימה?</label><input type="text" id="tn" placeholder="למשל: ללמוד למבחן בהיסטוריה"><div style="height:10px"></div><button class="btn pr" data-a="tnew">להתחיל לפרק</button></div>`;
+const done=t.steps.filter(s=>s.d).length;
+return `<div class="card" id="splitc"><b>${esc(t.name)}</b> <span class="mu sm">${done}/${t.steps.length}</span>
+<div class="list" style="margin-top:10px">${t.steps.map((s,i)=>`<div class="item"><button class="opt${s.d?' on':''}" style="min-height:48px" data-a="tstep" data-v="${i}"><span class="ck">${s.d?I('check'):''}</span><span>${esc(s.t)}</span></button><button class="x" data-a="tdel" data-v="${i}" aria-label="מחיקה">${I('x')}</button></div>`).join('')}</div>
+<div class="row" style="margin-top:10px"><input type="text" id="ts" placeholder="צעד קטן אחד" style="flex:1"><button class="btn" data-a="tadd">${I('plus')}הוספה</button></div>
+<p class="sm mu">טיפ: הצעד הראשון צריך להיות קטן עד מצחיק.</p>
+<button class="btn gh" data-a="tclear">משימה חדשה</button></div>`}
+
+/* lab */
+V.lab=()=>`${hdr('מעבדת המוח')}
+<p class="mu">עשר שאלות על הגוף והמוח. כל יחידה לוקחת כמה דקות. אין ציונים ואין חובת השלמה.</p>
+<div class="list">${UNITS.map((u,i)=>`<a class="opt" href="#lab-${i+1}" style="text-decoration:none;color:inherit"><span class="ck" style="${S.units[i+1]?'background:var(--ac);border-color:var(--ac);color:#0d2229':''}">${S.units[i+1]?I('check'):i+1}</span><span>${u.q}</span></a>`).join('')}</div>
+<a class="tile w" href="#sim" style="background:var(--b);margin-top:14px">${I('gear')}<div><b>Human Task Manager</b><span>סימולטור משאבים ועומס</span></div></a>`;
+let slide=0,unitN=0;
+function unitView(n){
+const u=UNITS[n-1];if(!u)return V.lab();
+if(unitN!==n){unitN=n;slide=0}
+const last=slide>=u.s.length;
+return `${hdr('','lab')}<div class="mu sm">מעבדת המוח · ${n} מתוך 10</div><h2>${u.q}</h2>
+<div class="prog">${u.s.map((_,i)=>`<i class="${i<=slide?'on':''}"></i>`).join('')}<i class="${last?'on':''}"></i></div>
+${last?widget(u.w):`<div class="card" style="font-size:19px;min-height:160px">${u.s[slide]}</div>
+<div class="row"><button class="btn pr" data-a="next">${slide===u.s.length-1?'לניסוי':'הבא'}</button>${slide?`<button class="btn gh" data-a="prev">הקודם</button>`:''}</div>`}
+${last?`<div style="height:14px"></div><div class="row"><button class="btn pr" data-a="unitdone" data-v="${n}">${n<10?'ליחידה הבאה':'סיום'}</button><button class="btn gh" data-a="prev">חזרה להסבר</button></div>`:''}`}
+
+let stateSel=null,storyI=0,storyPick=null,detSel={};
+function widget(w){
+if(w==='detector'){const items=['קול רם ופתאומי','קול מוכר ורגוע','חדר מלא אנשים','שמיכה ומיטה','מישהו שמרים את הקול','מוזיקה שאני אוהב','מבחן מחר','להיות עייף ורעב'];
+return `<b>הגלאי שלי</b><p class="mu sm">לכל דבר, מה הגלאי שלך מרגיש?</p>${items.map(x=>`<div style="margin:12px 0"><div>${x}</div><div class="chips" style="margin-top:6px">${['בטוח','תלוי','מדליק אזעקה'].map(o=>`<button class="chip${detSel[x]===o?' on':''}" data-a="det" data-v="${x}|${o}">${o}</button>`).join('')}</div></div>`).join('')}`}
+if(w==='states'){const st=[['חיבור וביטחון','אני יכול להיות בקשר','אני מרגיש בטוח, יכול לחשוב, לדבר, לשחק ולהיות עם אחרים.','#dcebe2','#2b5a45'],['אזעקה והצפה','הגוף מתכונן להגיב','הגוף דרוך. אולי כעס, פחד, בכי, או צורך לברוח.','#f6e3c8','#8a5a1c'],['הינעלות וכיבוי','קשה לי להגיב ולדבר','הכל נהיה יותר מדי. קשה לדבר, להסביר או להגיב. אולי בכי שלא נגמר, ורצון להתכנס.','#dde5f2','#3e5784']];
+return `<b>שלושת המצבים</b><p class="mu sm">בחר מצב כדי ללמוד עליו</p><div class="list">${st.map((s,i)=>`<button data-a="state" data-v="${i}" style="border:0;border-radius:18px;padding:18px;background:${s[3]};color:${s[4]};text-align:center;${stateSel===i?'outline:3px solid var(--ac)':''}"><b style="font-size:22px">${s[0]}</b><br>${s[1]}</button>`).join('')}</div>
+${stateSel!=null?`<div class="card"><p>${st[stateSel][2]}</p>${stateSel===2?'<p><b>מה יכול לעזור לי כשאני נעול?</b><br>לא לדרוש מעצמי לדבר. אולי תנועה קטנה, להרגיש את הרצפה, או להראות למישהו מסר על המסך.</p>':stateSel===1?'<p><b>מה יכול לעזור?</b><br>להוריד עומס: פחות רעש, פחות דרישות, משהו חזק לגוף כמו לדחוף קיר.</p>':'<p><b>מה טוב לעשות כאן?</b><br>ללמוד, לשחק, ליצור ולחקור. זה גם הזמן הכי טוב להכין כלים לרגעים קשים.</p>'}</div>`:''}`}
+if(w==='words')return `<b>המשפטים שלי</b><p class="mu sm">משפטים שיופיעו ראשונים ב"רגע של שקט".</p>${msgEditor()}`;
+if(w==='sim')return sim()+stories();
+if(w==='touch')return touchExp();
+if(w==='people')return `<div class="card"><b>האנשים שלי</b><p class="mu sm">${S.world.people.length?S.world.people.map(esc).join(' · '):'עוד לא הוספת אנשים.'}</p><a class="btn" href="#world-people">לערוך במפה</a></div>`;
+if(w==='social')return `<a class="btn pr" href="#social">למעבדה החברתית</a>`;
+if(w==='path')return pathEditor();
+if(w==='glim')return `<a class="btn pr" href="#good">לאוסף הרגעים הטובים</a> <p class="mu sm" style="margin-top:10px">סימנת עד עכשיו ${S.moments.length} רגעים טובים.</p>`;
+if(w==='summary')return summary();
+return ''}
+
+function msgEditor(){return `<div class="list">${S.msgs.map((m,i)=>`<div class="item"><div>${esc(m)}</div><button class="x" data-a="msgdel" data-v="${i}" aria-label="מחיקה">${I('x')}</button></div>`).join('')}</div>
+<div class="row" style="margin-top:10px"><input type="text" id="nm" placeholder="משפט חדש" style="flex:1"><button class="btn" data-a="msgadd">${I('plus')}הוספה</button></div>`}
+
+let sv={rest:80,study:25,social:10,noise:10};
+function sim(){const av=Math.round(40+sv.rest*.6),load=sv.study+sv.social+sv.noise;
+const st=load<av*.7?['System available','יש כרגע משאבים פנויים להתמודדות עם דברים נוספים.','#8fd3c7']:load<av?['מתקרב לגבול','עוד קצת עומס, והמערכת עלולה להיתקע.','#f0c27a']:['System overload','העומס גדול מהמשאבים. זה הזמן להקטין עומס, לא להתאמץ יותר.','#e58f7c'];
+const seg=(v,c)=>`<i style="width:${Math.min(100,v/Math.max(av,load)*100)}%;background:${c}"></i>`;
+const sl=(k,t,c)=>`<label class="sm" for="sv-${k}"><span style="color:${c}">●</span> ${t} <b>${sv[k]}</b></label><input type="range" id="sv-${k}" data-sim="${k}" min="0" max="100" step="5" value="${sv[k]}">`;
+return `<div class="card"><b>Human Task Manager</b> <span class="mu sm">סימולטור לניהול משאבים</span>
+<div class="row" style="justify-content:space-between;margin:10px 0"><div>משאבים זמינים<br><b style="font-size:30px;color:#8fd3c7">${av}</b></div><div style="text-align:end">עומס נוכחי<br><b style="font-size:30px">${load}</b></div></div>
+<div class="bar">${seg(sv.study,'#839dbd')}${seg(sv.social,'#d6ad6a')}${seg(sv.noise,'#a98fc4')}</div>
+${sl('rest','מנוחה ואנרגיה','#6fae93')}${sl('study','משימות לימודיות','#839dbd')}${sl('social','מתח בין־אישי','#d6ad6a')}${sl('noise','רעש וגירויים','#a98fc4')}
+<p style="margin-top:12px"><b style="color:${st[2]}">${st[0]}</b><br>${st[1]}</p>
+<div class="row"><button class="btn" data-a="simb" data-v="rest">טעינת משאבים</button><button class="btn" data-a="simb" data-v="study">הקטנת משימה</button><button class="btn" data-a="simb" data-v="noise">הפחתת גירויים</button></div>
+<p class="sm mu">הערכים בסימולטור נועדו להמחשה בלבד.</p></div>`}
+function stories(){const s=STORIES[storyI];
+return `<div class="card"><div class="mu sm">מעבדת המצבים · ${storyI+1} מתוך ${STORIES.length}</div><b style="font-size:20px">${s.t}</b><p>${s.s}</p><b>מה לדעתך קורה?</b>
+<div class="list" style="margin-top:8px">${s.o.map((o,i)=>opt(storyPick===i,o,'spick',i)).join('')}</div>
+${storyPick!=null?`<p class="note" style="color:var(--ink)">${s.r}</p>`:''}
+<button class="btn bl" data-a="snext" style="margin-top:10px">לסיפור הבא</button></div>`}
+function touchExp(){return `<b>איזה סוג של מגע וחוויה נעים לי?</b><p class="mu sm">אפשר לבדוק רק מה שמתאים לך.</p>${TOUCH.map(x=>`<div style="margin:12px 0"><div>${x}</div><div class="chips" style="margin-top:6px">${['נעים','ככה ככה','לא נעים'].map(o=>`<button class="chip${S.touch[x]===o?' on':''}" data-a="touch" data-v="${x}|${o}">${o}</button>`).join('')}</div></div>`).join('')}`}
+function pathEditor(){return `<div class="steps">${PATH.map((p,i)=>`${i?'<div class="arrow">↓</div>':''}<div class="step" style="background:${p[2]}"><b>${p[0]}</b><div class="sm" style="opacity:.85">${p[1]}</div><input type="text" data-path="${i}" value="${esc(S.path[i]||'')}" placeholder="מה עוזר לי כאן?" style="margin-top:8px;background:#0006;border-color:#fff2"></div>`).join('')}</div><p class="sm mu">נשמר אוטומטית. זו לא שרשרת קבועה, אלא בסיס לשיחה.</p>`}
+function summary(){
+const nice=Object.entries(S.touch).filter(([,v])=>v==='נעים').map(([k])=>k);
+const helped=favTools().filter(t=>score(t.id)>0).map(t=>t.t);
+const lines=[
+['הכוחות שלי',S.str.join(', ')],['מה נעים לגוף שלי',nice.join(', ')],['כלים שעזרו לי',helped.join(', ')],
+['האנשים שלי',S.world.people.join(', ')],['מה שמעניין אותי',S.world.interests.join(', ')],
+['רגעים טובים שסימנתי',S.moments.length?String(S.moments.length):''],['רעיונות שלי',S.ideas.map(x=>x.n).join(', ')]];
+const txt=lines.filter(l=>l[1]).map(l=>l[0]+': '+l[1]).join('\n');
+return `<div class="card">${lines.map(l=>`<p><b>${l[0]}</b><br><span class="${l[1]?'':'mu'}">${l[1]?esc(l[1]):'עוד לא גילית. יש זמן.'}</span></p>`).join('')}
+${txt?`<button class="btn" data-a="copytxt" data-v="${esc(txt)}">${I('copy')}העתקה</button>`:''}</div>`}
+
+V.sim=()=>`${hdr('Human Task Manager','lab')}<p class="mu">איך תהליכים שונים מתחרים על המשאבים הזמינים.</p>${sim()}${stories()}`;
+
+/* strengths + world */
+V.strengths=()=>`${hdr('הכוחות שלי')}
+<p class="mu">איזה מהכוחות האלה אתה מזהה בעצמך, אפילו קצת?</p>
+<div class="chips">${STR.map(s=>`<button class="chip${S.str.includes(s)?' on':''}" data-a="str" data-v="${s}">${s}</button>`).join('')}</div>
+<h3>מפת העולם שלי</h3><p class="mu sm">לחץ על עיגול כדי להוסיף לו דברים. מפה שמתפתחת ככל שמגלים עוד.</p>
+<div class="world">${WORLD.map(([k,t,c,x,y])=>`<button style="background:${c};right:${x}%;top:${y}%" data-go="world-${k}">${t}<small>${k==='strengths'?S.str.length:S.world[k].length}</small></button>`).join('')}<button class="me" style="right:50%;top:50%" data-go="strengths">אני</button></div>
+<h3>הצד השני של הרגישות</h3><p class="mu sm">לפעמים אותה תכונה היא גם כוח וגם מקור לפגיעות. מה מוכר לך?</p>
+<table class="tbl"><tr><th>כוח</th><th>כשהמצב מורכב</th></tr>${TWO.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')}</table>`;
+function worldView(k){
+const w=WORLD.find(x=>x[0]===k);if(!w)return V.strengths();
+if(k==='strengths')return V.strengths();
+return `${hdr(w[1],'strengths')}<div class="list">${S.world[k].map((x,i)=>`<div class="item"><div>${esc(x)}</div><button class="x" data-a="wdel" data-v="${k}|${i}" aria-label="מחיקה">${I('x')}</button></div>`).join('')||'<p class="mu">עדיין ריק.</p>'}</div>
+<div class="row" style="margin-top:12px"><input type="text" id="wn" placeholder="להוסיף…" style="flex:1"><button class="btn pr" data-a="wadd" data-v="${k}">${I('plus')}הוספה</button></div>`}
+
+/* jokes */
+let jk=0,jkShow=false;
+V.jokes=()=>{const all=[...S.myJokes,...JOKES];jk%=all.length;const j=all[jk];const fav=S.jokeFav.includes(j[0]);
+return `${hdr('מעבדת בדיחות אבא')}
+<div class="card"><div class="joke">${esc(j[0])}</div><div class="ans">${jkShow?esc(j[1]):''}</div>
+<div class="row" style="margin-top:12px"><button class="btn" style="flex:1" data-a="jans">גלה את התשובה</button><button class="btn pr" style="flex:1" data-a="jnext">הבדיחה הבאה</button><button class="ib" data-a="jfav" aria-label="מועדף" style="${fav?'color:var(--warm)':''}">${I('star')}</button></div></div>
+<h3>הבדיחות שלי</h3><p class="mu sm">יש לך בדיחה טובה? היא תיכנס לחפיסה.</p>
+<input type="text" id="jq" placeholder="השאלה"><div style="height:8px"></div><input type="text" id="ja" placeholder="התשובה"><div style="height:8px"></div><button class="btn pr" data-a="jadd">${I('plus')}להוסיף</button>
+${S.myJokes.length?`<div class="list" style="margin-top:12px">${S.myJokes.map((x,i)=>`<div class="item"><div>${esc(x[0])}<br><span class="mu sm">${esc(x[1])}</span></div><button class="x" data-a="jdel" data-v="${i}" aria-label="מחיקה">${I('x')}</button></div>`).join('')}</div>`:''}
+${S.jokeFav.length?`<h3>מועדפות</h3><p class="mu sm">${S.jokeFav.map(esc).join('<br>')}</p>`:''}`};
+
+/* social */
+let soI=0,soEx=[],soAc=[],soStage=0;
+V.social=()=>{const s=SOC[soI];
+return `${hdr('המעבדה החברתית')}
+<p class="mu sm">אין כאן תשובה נכונה. מחקרים קטנים על איך אנשים עובדים.</p>
+<div class="card"><div class="mu sm">Social Lab · תעלומה ${soI+1} מתוך ${SOC.length}</div><b style="font-size:20px">${s.t}</b><p>${s.s}</p>
+<b>אילו הסברים אפשריים יש לכך?</b> <span class="mu sm">אפשר לבחור כמה</span>
+<div class="list" style="margin-top:8px">${s.ex.map(x=>opt(soEx.includes(x),x,'soex',x)).join('')}</div>
+${soStage===0?`<button class="btn pr bl" style="margin-top:12px" data-a="socheck">בדיקת השערות</button>`:`
+<p class="note" style="color:var(--ink)">${soEx.length>1?`מצאת ${soEx.length} הסברים אפשריים. כשיש יותר מהסבר אחד, יש גם יותר דרכים להגיב.`:soEx.length?'הסבר אחד זה התחלה. אולי יש עוד? המוח נוטה לבחור מהר, לפעמים את ההסבר הכי מפחיד.':'זה בסדר לא לדעת. "משהו שאנחנו לא יודעים" הוא לפעמים ההסבר הכי מדויק.'}</p>
+<b>מה אפשר לעשות?</b>
+<div class="list" style="margin-top:8px">${s.ac.map(x=>opt(soAc.includes(x),x,'soac',x)).join('')}</div>`}
+</div><button class="btn bl" data-a="sonext">לתעלומה הבאה</button>`};
+
+/* talk */
+let chat=null;
+const STEPS=[
+{k:'body',q:'כשאתה חושב על זה עכשיו, איפה זה מרגיש בגוף?',o:['בחזה','בבטן','בגרון','בראש','בידיים','לא מרגיש כלום','לא יודע'],r:v=>v==='לא מרגיש כלום'||v==='לא יודע'?'גם זה מידע. לפעמים הגוף שקט, או שקשה להרגיש.':`תודה. ${v}, שם הגוף שומר את זה.`},
+{k:'feel',q:'אם היית צריך לתת לזה שם, מה הכי קרוב?',o:['עצב','כעס','עלבון','פחד','בושה','בלבול','כמה ביחד','לא יודע'],r:v=>v==='לא יודע'?'בסדר גמור. לא תמיד יש לזה שם.':v==='כמה ביחד'?'הגיוני. הרבה פעמים רגשות מגיעים בחבילה.':`${v}. זה הגיוני להרגיש ככה.`},
+{k:'need',q:'מה היית צריך באותו רגע?',o:['שיבינו אותי','שיעזבו אותי לבד','שיגנו עליי','שיהיה הוגן','הפסקה','עזרה','לא יודע'],r:v=>v==='לא יודע'?'אפשר לגלות את זה גם אחר כך.':`הצורך הזה חשוב: ${v}.`},
+{k:'ev',q:'מה הכי קרוב למה שקרה?',o:[...EV.map(e=>e[0]),'משהו אחר','לא רוצה לסמן'],r:v=>{const e=EV.find(x=>x[0]===v);return e?`אולי זה הרגיש כמו: "${e[1]}". זה מתאים? אם לא, זה בסדר.`:'בסדר.'}},
+{k:'other',q:'רוצה לנחש מה הרגיש האדם השני? (אפשר גם לדלג)',o:['כעס','לחץ','הוא לא שם לב','הוא לא ידע מה אני מרגיש','לא יודע','לא רוצה לחשוב על זה עכשיו'],r:v=>v==='לא רוצה לחשוב על זה עכשיו'?'מובן. זה יכול לחכות.':'מעניין. לפעמים לשני אנשים יש חוויה שונה מאוד מאותו רגע.'},
+{k:'wish',q:'מה היית רוצה שיקרה בפעם הבאה?',o:['שיחכו עד שארגע','שיסבירו לי','שיקשיבו לי','שאוכל לקחת הפסקה','שאוכל להראות מסר בלי לדבר','לא יודע'],r:v=>'שווה לזכור את זה. אפשר להכין לזה משפט ב"רגע של שקט".'},
+{k:'msg',q:'רוצה שנבנה מזה מסר לאדם אחר?',o:['כן','לא, מספיק לי'],r:v=>v==='כן'?'הנה טיוטה:':'בסדר גמור.'}];
+function chatStart(mode){chat={log:[],i:-1,p:{},end:false};
+if(mode==='mark'){chat.mark=true}
+chat.log.push(['bot','רוצה לדבר על משהו שקרה, או שמתאים יותר לדבר על מה שהרגשת, בלי לספר מה קרה?']);chat.wait='intro'}
+V.talk=()=>{
+if(!chat)return `${hdr('בוא נדבר')}
+<p class="mu">שיחה עם בחירות, בלי צורך להקליד. אפשר לעצור בכל נקודה.</p>
+<div class="list">
+<button class="opt" data-a="cstart">${I('chat')}<span><b>לעבד משהו שקרה</b><br><span class="mu sm">בקצב שלי, צעד אחד בכל פעם</span></span></button>
+<button class="opt" data-a="mark">${I('heart')}<span><b>רק לסמן שקרה משהו</b><br><span class="mu sm">בלי לספר. אפשר לחזור לזה אחר כך</span></span></button>
+<a class="opt" href="#ideas" style="color:inherit;text-decoration:none">${I('bulb')}<span><b>ממציא</b><br><span class="mu sm">רעיונות לאפליקציות ופרויקטים</span></span></a>
+<a class="opt" href="#jokes" style="color:inherit;text-decoration:none">${I('smile')}<span><b>מצחיקן</b><br><span class="mu sm">חידות ובדיחות</span></span></a>
+</div>
+${S.events.length?`<h3>דברים שסימנתי</h3><div class="list">${S.events.slice().reverse().map((e,ri)=>{const i=S.events.length-1-ri;return `<div class="item"><div><b>${esc(e.what||'משהו שקרה')}</b> <span class="mu sm">${esc(e.d)}</span><br><span class="mu sm">${esc(e.back||'')}${e.sum?' · '+esc(e.sum):''}</span></div><button class="btn" data-a="cstart">לדבר</button><button class="x" data-a="edel" data-v="${i}" aria-label="מחיקה">${I('x')}</button></div>`}).join('')}</div>`:''}
+<p class="note">זו שיחה מוכנה מראש, לא בינה מלאכותית, והיא לא שומרת טקסט חופשי. היא לא מחליפה שיחה עם אדם.</p>`;
+if(chat.markView)return markView();
+let opts=[];
+if(chat.wait==='intro')opts=['על מה שהרגשתי','על מה שקרה','רק לסמן שקרה משהו'];
+else if(chat.wait==='cont')opts=['עוד צעד','לעצור כאן'];
+else if(chat.wait==='step')opts=STEPS[chat.i].o;
+return `${hdr('בוא נדבר','talk')}<div class="chat">${chat.log.map(([w,t])=>`<div class="bub ${w}">${esc(t)}</div>`).join('')}</div>
+${chat.draft?`<div class="card"><p style="font-size:19px">${esc(chat.draft)}</p><div class="row"><button class="btn" data-a="show" data-v="${esc(chat.draft)}">להציג על המסך</button><button class="btn" data-a="copytxt" data-v="${esc(chat.draft)}">${I('copy')}העתקה</button></div></div>`:''}
+<div class="chips" style="margin-top:14px">${chat.end?`<button class="chip on" data-a="cend">סיום</button>`:opts.map(o=>`<button class="chip" data-a="cpick" data-v="${esc(o)}">${esc(o)}</button>`).join('')}</div>`};
+let mk={what:null,back:null};
+function markView(){const W=['משהו עם חברים','משהו בבית','משהו בבית הספר','משהו שלא הצלחתי בו','משהו שפגע בי','לא רוצה לסמן'],B=['אולי בפעם אחרת','אולי מחר','לא כרגע, בלי תזכורות'];
+return `${hdr('משהו שקרה לי','talk')}<div class="card"><p class="mu sm">אפשר לסמן רק את מה שמתאים לך.</p>
+<div class="list">${W.map(x=>opt(mk.what===x,x,'mkw',x)).join('')}</div>
+<h3>האם ארצה לחזור לזה?</h3><div class="list">${B.map(x=>opt(mk.back===x,x,'mkb',x)).join('')}</div>
+<button class="btn pr bl" style="margin-top:14px" data-a="mksave">לשמור את הסימון</button></div>`}
+
+/* tools */
+function score(id){return S.toolLog.filter(l=>l.id===id).reduce((a,l)=>a+(l.r===2?1:l.r===0?-1:0),0)}
+function favTools(){return TOOLS.filter(t=>t.id!=='cocoon').slice().sort((a,b)=>score(b.id)-score(a.id))}
+V.tools=()=>`${hdr('ארגז הכלים שלי')}
+<p class="mu">כלים לגוף. אחרי כל ניסיון אפשר לסמן אם עזר, וכך הכלים שעוזרים לך עולים למעלה.</p>
+<div class="list">${[TOOLS.find(t=>t.id==='cocoon'),...favTools()].map(t=>{const sc=score(t.id),n=S.toolLog.filter(l=>l.id===t.id).length;
+return `<button class="opt" data-a="${t.id==='cocoon'?'cocoon':'tool'}" data-v="${t.id}">${I(t.id==='cocoon'?'pause':'hand')}<span style="flex:1"><b>${esc(t.t)}</b><br><span class="mu sm">${esc(t.d)}</span></span>${n?`<span class="sm" style="color:${sc>0?'var(--ac)':'var(--mu)'}">${sc>0?'עזר ':''}${n}×</span>`:''}</button>`}).join('')}</div>
+<h3>מה נעים לגוף שלי</h3>
+<p class="mu sm">${Object.entries(S.touch).length?Object.entries(S.touch).map(([k,v])=>`${esc(k)}: ${esc(v)}`).join(' · '):'עוד לא בדקת. יש ניסוי במעבדת המוח, יחידה 5.'}</p>
+<a class="btn" href="#lab-5">לניסוי המגע</a>
+${S.feel.length?`<h3>איך היה הגוף אחרי</h3><div class="row">${S.feel.slice(-14).map(f=>`<span title="${esc(f.d)}" style="width:22px;height:22px;border-radius:50%;background:${FEEL[f.v][1]}"></span>`).join('')}</div><p class="mu sm">14 הפעמים האחרונות. ירוק = רגוע.</p>`:''}`;
+
+/* good */
+V.good=()=>{const cnt=MOM.map(m=>[m,S.moments.filter(x=>x.t===m).length]);const mx=Math.max(1,...cnt.map(c=>c[1]));
+return `${hdr('רגעים ששווה לזכור')}
+<p class="mu">היה היום משהו קטן שהיה לך טוב? לא חייב להיות משהו גדול, ולא חייב להיות משהו בכל יום.</p>
+<div class="grid">${MOM.map(m=>`<button class="tile" style="background:var(--sf);border:1px solid var(--ln);min-height:84px;justify-content:center" data-a="mom" data-v="${m}"><b style="font-size:16px">${m}</b></button>`).join('')}</div>
+${S.moments.length?`<h3>מה מביא לי רגעים טובים</h3>${cnt.filter(c=>c[1]).sort((a,b)=>b[1]-a[1]).map(([m,c])=>`<div style="margin:8px 0"><div class="sm">${m} <b>${c}</b></div><div class="bar" style="height:10px"><i style="width:${c/mx*100}%;background:var(--warm)"></i></div></div>`).join('')}`:''}
+<h3>הספרייה שלי</h3><p class="mu sm">שירים, מקומות, אנשים, זיכרונות. דברים שעושים לי טוב.</p>
+<div class="list">${S.glim.map((g,i)=>`<div class="item"><div>${esc(g)}</div><button class="x" data-a="gdel" data-v="${i}" aria-label="מחיקה">${I('x')}</button></div>`).join('')}</div>
+<div class="row" style="margin-top:10px"><input type="text" id="gn" placeholder="למשל: השיר ההוא, הספסל בפארק" style="flex:1"><button class="btn pr" data-a="gadd">${I('plus')}הוספה</button></div>`};
+
+/* ideas */
+const SPARK=['אפליקציה שעוזרת לחבר לזכור משהו','משחק שמלמד משהו שאני יודע טוב','כלי שפותר בעיה קטנה בבית','אפליקציה שהייתי רוצה שתהיה לי בבית הספר','משחק מילים חדש','משהו שעושה לאנשים חיוך','רובוט, אמיתי או דמיוני, שעוזר עם…','שדרוג לאפליקציה שאני כבר משתמש בה'];
+let spark=null,ideaOpen=null;
+V.ideas=()=>`${hdr('רעיונות ויצירה')}
+<p class="mu">מקום לרעיונות, לפרויקטים ולדברים שבנית. אין צורך שיהיו קשורים לרגשות.</p>
+<div class="card"><b>ניצוץ</b><p style="font-size:19px;min-height:30px">${spark?esc(spark):'לחץ לקבל כיוון לרעיון'}</p><button class="btn" data-a="spark">${I('bulb')}ניצוץ חדש</button></div>
+<div class="card"><b>רעיון חדש</b><div style="height:8px"></div>
+<input type="text" id="in" placeholder="שם הרעיון"><div style="height:8px"></div>
+<input type="text" id="ip" placeholder="איזו בעיה זה פותר?"><div style="height:8px"></div>
+<input type="text" id="iw" placeholder="למי זה מיועד?"><div style="height:10px"></div>
+<button class="btn pr" data-a="iadd">${I('plus')}לשמור</button></div>
+${S.ideas.length?`<h3>התיק שלי</h3><div class="list">${S.ideas.map((x,i)=>`<div class="card" style="margin:0"><div class="row" style="justify-content:space-between;align-items:center"><b style="font-size:18px">${esc(x.n)}</b><button class="x" data-a="idel" data-v="${i}" aria-label="מחיקה">${I('x')}</button></div>
+${x.p?`<div class="sm">פותר: ${esc(x.p)}</div>`:''}${x.w?`<div class="sm mu">בשביל: ${esc(x.w)}</div>`:''}
+<div class="chips" style="margin-top:8px">${['רעיון','בבנייה','עובד!'].map(s=>`<button class="chip${x.s===s?' on':''}" data-a="istat" data-v="${i}|${s}">${s}</button>`).join('')}</div>
+<button class="btn gh" style="margin-top:8px" data-a="iprompt" data-v="${i}">${I('copy')}להעתיק כפרומפט לבנייה</button></div>`).join('')}</div>`:''}`;
+
+/* setup / parents */
+V.setup=()=>`${hdr('הגדרות והורים')}
+<button class="opt" data-a="tour" style="margin-bottom:16px">${I('help')}<span><b>סיור קצר באפליקציה</b><br><span class="mu sm">מה יש כאן ואיך משתמשים</span></span></button>
+<label for="sn">איך לקרוא לך?</label><input type="text" id="sn" value="${esc(S.name)}" placeholder="שם או כינוי">
+<h3>כרטיס "מה עוזר לי"</h3><p class="mu sm">ממלאים ביחד ברגע רגוע. מופיע ב"רגע של שקט" כדי להראות למבוגר שלידך. הטקסט ההתחלתי הוא דוגמה, כדאי לשנות.</p>
+<textarea id="hc">${esc(S.helpCard)}</textarea>
+<h3>האנשים שאפשר לפנות אליהם</h3><textarea id="ct" placeholder="שם ומספר טלפון, אחד בכל שורה">${esc(S.contacts)}</textarea>
+<h3>המשפטים שלי ב"רגע של שקט"</h3>${msgEditor()}
+<h3>מסלול החזרה שלי</h3>${pathEditor()}
+<h3>עזרה מאדם, עכשיו</h3>
+<table class="tbl"><tr><td>ער״ן, עזרה ראשונה נפשית (גם צ׳אט לנוער)</td><td><b>1201</b></td></tr><tr><td>סה״ר, סיוע והקשבה ברשת</td><td><a href="https://sahar.org.il" style="color:var(--ac)">sahar.org.il</a></td></tr><tr><td>מוקד 105, הגנה על ילדים ברשת</td><td><b>105</b></td></tr><tr><td>מד״א</td><td><b>101</b></td></tr><tr><td>משטרה</td><td><b>100</b></td></tr></table>
+<h3>להורים ולמטפל</h3>
+<div class="card sm">
+<p><b>מה האפליקציה:</b> מרחב אישי להיכרות עם הגוף, המוח והכוחות, עם כלים לרגעי הצפה. היא נבנתה לפי עקרונות של התיאוריה הפולי־וגאלית (כמודל להבנה, לא כעובדה מדעית מוכחת), ויסות חושי וגישה מבוססת כוחות.</p>
+<p><b>מה היא לא:</b> טיפול, אבחון או תחליף לאדם. השיחה בה מוכנה מראש ואינה בינה מלאכותית.</p>
+<p><b>פרטיות:</b> כל המידע נשמר רק במכשיר הזה. שום דבר לא נשלח לשום מקום. מומלץ לא לעבור על התוכן בלי הסכמה, כדי שזה יישאר מרחב שלו.</p>
+<p><b>שימו לב:</b> אם עולים רמזים לפגיעה עצמית או מחשבות על מוות, פנו מיד לגורם מקצועי.</p></div>
+<h3>גיבוי</h3><p class="mu sm">אפשר להעתיק את כל המידע כטקסט, ולהדביק אותו במכשיר אחר.</p>
+<div class="row"><button class="btn" data-a="exp">${I('copy')}העתקת גיבוי</button><button class="btn" data-a="impopen">שחזור מגיבוי</button></div>
+<div id="impbox"></div>
+<div style="height:16px"></div><button class="btn gh" data-a="wipe" style="color:#e58f7c">מחיקת כל המידע</button>`;
+
+/* ---------- overlays ---------- */
+const ov=$('#ov');
+function openOv(h){ov.innerHTML=h;ov.hidden=false;document.body.style.overflow='hidden'}
+function closeOv(){ov.hidden=true;ov.innerHTML='';document.body.style.overflow='';clearInterval(tmr);clearInterval(vib)}
+let tmr=null,vib=null;
+function feelPicker(title){return `<h2>${title}</h2><p class="mu">כמה עומס יש בגוף עכשיו?</p><div class="feel">${FEEL.map((f,i)=>`<button data-a="feel" data-v="${i}"><i style="background:${f[1]}"></i>${f[0]}</button>`).join('')}</div><div style="height:16px"></div><button class="btn gh bl" data-a="close">דילוג</button>`}
+
+/* ---------- tour ---------- */
+const TOUR=[
+{i:'target',c:'#1f3d44',t:'ברוך הבא ל־Ctrl Self',p:'מעבדה אישית להכיר את הגוף, המוח והכוחות שלך.',l:['אין ציונים, אין מבחנים ואין חובות.','אפשר לדלג, להפסיק ולחזור מתי שרוצים.','כל מה שאתה שומר נשאר רק במכשיר הזה.'],tip:'הסיור לוקח בערך דקה. אפשר לסגור אותו בכל רגע.'},
+{i:'pause',c:'#35626a',t:'רגע של שקט',g:'quiet',p:'לרגעים שהכל נהיה יותר מדי. בלי שאלות ובלי צורך במילים.',l:['משפטים גדולים שאפשר פשוט להראות למישהו.','הפקעת: מסך כהה עם אור שנושם לאט.','כלים קצרים לגוף, וכרטיס "מה עוזר לי" למבוגר שלידך.'],tip:'הכפתור "רגע של שקט" נמצא בפינת כל מסך. כדאי להכיר אותו עכשיו, ברגע רגוע, כדי שיהיה מוכר כשצריך.'},
+{i:'battery',c:'#2a3d55',t:'זה נהיה יותר מדי',g:'toomuch',p:'כשמשימה מרגישה גדולה מדי.',l:['סוללה שמראה כוח מול עומס.','רעיונות לפי מה שקשה עכשיו.','מפרק משימות: מחלקים משימה לצעדים קטנים.'],tip:'הצעד הראשון צריך להיות קטן עד מצחיק.'},
+{i:'brain',c:'var(--b)',t:'מעבדת המוח',g:'lab',p:'עשר שאלות קצרות על איך הגוף והמוח עובדים.',l:['שלושת המצבים של מערכת העצבים.','Human Task Manager: סימולטור של משאבים ועומס.','ניסויים קטנים שמגלים מה מתאים לך.'],tip:'כל יחידה לוקחת כמה דקות. אין סדר חובה.'},
+{i:'gem',c:'var(--g)',t:'הכוחות שלי',g:'strengths',p:'לגלות מה יש בך.',l:['לבחור כוחות שאתה מזהה בעצמך.','מפת העולם שלי: אנשים, מקומות, חלומות ומה שמעניין אותך.'],tip:'המפה גדלה ככל שמוסיפים לה.'},
+{i:'compass',c:'#304a43',t:'ארגז הכלים שלי',g:'tools',p:'כל הכלים לגוף במקום אחד.',l:['אחרי כל כלי מסמנים אם עזר.','הכלים שעוזרים לך עולים לראש הרשימה.'],tip:'עם הזמן נבנית מפה אישית של מה שעוזר לך.'},
+{i:'chat',c:'var(--t)',t:'בוא נדבר',g:'talk',p:'שיחה עם כפתורי בחירה, בלי להקליד.',l:['לעבד משהו שקרה, צעד אחד בכל פעם.','או רק לסמן שקרה משהו, ולחזור לזה אחר כך.','אפשר לעצור בכל שלב.'],tip:'זו שיחה מוכנה מראש, לא בינה מלאכותית.'},
+{i:'users',c:'var(--s)',t:'המעבדה החברתית',g:'social',p:'תעלומות קטנות על איך אנשים מתנהגים.',l:['מוצאים כמה הסברים אפשריים למצב.','בודקים מה אפשר לעשות.'],tip:'אין כאן תשובה נכונה.'},
+{i:'sun',c:'#584a33',t:'דברים שעושים לי טוב',g:'good',p:'אוסף של רגעים טובים, בלי לכתוב.',l:['לחיצה אחת שומרת רגע טוב.','ספרייה של שירים, מקומות ואנשים שעושים לך טוב.'],tip:'לא חייב כל יום, ולא חייב משהו גדול.'},
+{i:'smile',c:'var(--p)',t:'משחקי מילים ורעיונות',g:'ideas',p:'מקום לכיף ולמחשבות חדשות.',l:['בדיחות אבא, ואפשר להוסיף בדיחות משלך.','תיק רעיונות לאפליקציות ופרויקטים.','כל רעיון אפשר להעתיק כפרומפט מוכן לבנייה.'],tip:'גם בדיחות וגם רעיונות שייכים לך.'},
+{i:'gear',c:'#2a3b50',t:'להתאים לעצמך',g:'setup',p:'בכפתור ההגדרות במסך הבית:',l:['לכתוב משפטים משלך ל"רגע של שקט".','למלא עם הורה את כרטיס "מה עוזר לי".','לגבות את המידע ולמצוא מספרי עזרה.'],tip:'זהו! אפשר לחזור לסיור מכפתור ה־? במסך הבית.'}];
+let tourI=0;
+function tourView(){const s=TOUR[tourI],last=tourI===TOUR.length-1;
+return `<div class="tour"><div class="top"><span class="mu sm">סיור · ${tourI+1} מתוך ${TOUR.length}</span><div class="sp"></div><button class="ib" data-a="tourend" aria-label="סגירת הסיור">${I('x')}</button></div>
+<div class="tic" style="background:${s.c}">${I(s.i)}</div><h2>${s.t}</h2><p style="font-size:18px">${s.p}</p>
+<ul>${s.l.map(x=>`<li>${x}</li>`).join('')}</ul><div class="tip">${s.tip}</div>
+${s.g?`<button class="btn bl" style="margin-top:12px" data-a="tourgo" data-v="${s.g}">לנסות עכשיו</button>`:''}
+<div class="dots">${TOUR.map((_,i)=>`<i class="${i===tourI?'on':''}"></i>`).join('')}</div>
+<div class="nav">${tourI?`<button class="btn gh" data-a="tourprev">הקודם</button>`:''}<button class="btn pr" data-a="${last?'tourend':'tournext'}">${last?'סיום':tourI?'הבא':'בוא נתחיל'}</button></div></div>`}
+
+/* ---------- actions ---------- */
+const A={
+tour:()=>{tourI=0;openOv(tourView())},
+tournext:()=>{tourI=Math.min(TOUR.length-1,tourI+1);openOv(tourView());ov.scrollTop=0},
+tourprev:()=>{tourI=Math.max(0,tourI-1);openOv(tourView());ov.scrollTop=0},
+tourend:()=>{S.tourSeen=1;save();closeOv();render()},
+tourno:()=>{S.tourSeen=1;save();render()},
+tourgo:v=>{S.tourSeen=1;save();closeOv();location.hash=v;setTimeout(()=>toast('אפשר לחזור לסיור מכפתור ה־? במסך הבית'),400)},
+show:v=>openOv(`<div class="show" data-a="close"><p>${esc(v)}</p><small>לחיצה לסגירה</small></div>`),
+helpcard:()=>openOv(`<div class="show" data-a="close" style="align-items:stretch;text-align:start"><div style="font-size:clamp(22px,6vw,32px);line-height:1.4;font-weight:700;white-space:pre-line">${esc(S.helpCard)}</div>${S.contacts?`<div style="margin-top:20px;font-size:18px;white-space:pre-line">${esc(S.contacts)}</div>`:''}<small style="margin-top:24px;text-align:center">לחיצה לסגירה</small></div>`),
+close:()=>closeOv(),
+cocoon:()=>{openOv(`<div class="cocoon" data-a="close"><div class="orb"></div><small>לחיצה ליציאה</small></div>`);
+if('vibrate' in navigator){buzz(40);vib=setInterval(()=>buzz(40),10000)}},
+tool:id=>{const t=TOOLS.find(x=>x.id===id);if(!t)return;
+openOv(`<div class="top"><button class="ib" data-a="close" aria-label="סגירה">${I('x')}</button></div><h2>${esc(t.t)}</h2><p style="font-size:19px">${esc(t.d)}</p>
+${t.vis==='dot'?'<div class="dotz"><i></i></div>':`<div class="ring"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" stroke="#2b3d52" stroke-width="8" fill="none"/><circle id="rg" cx="50" cy="50" r="44" stroke="#8fd3c7" stroke-width="8" fill="none" stroke-dasharray="276.5" stroke-dashoffset="0" stroke-linecap="round"/></svg><b id="rt">60</b></div><div class="row" style="justify-content:center"><button class="btn pr" data-a="timer">להתחיל דקה</button></div>`}
+<h3>איך זה היה?</h3><div class="row">${['לא עזר','ככה ככה','עזר'].map((r,i)=>`<button class="btn" style="flex:1" data-a="rate" data-v="${id}|${i}">${r}</button>`).join('')}</div>`)},
+timer:()=>{clearInterval(tmr);let s=60;const rg=$('#rg'),rt=$('#rt');tmr=setInterval(()=>{s--;if(rt)rt.textContent=s;if(rg)rg.style.strokeDashoffset=276.5*(1-s/60);if(s<=0){clearInterval(tmr);buzz([80,80,80]);if(rt)rt.textContent='✓'}},1000)},
+rate:v=>{const[id,r]=v.split('|');S.toolLog.push({id,r:+r,...stamp()});save();closeOv();toast('נשמר');render()},
+after:()=>openOv(feelPicker('איך עכשיו?')),
+feel:v=>{S.feel.push({v:+v,...stamp()});save();openOv(`<div class="show" data-a="close" style="background:var(--bg);color:var(--ink)"><p style="font-size:34px">${+v<=1?'יופי. חזרת.':'זה בסדר. לוקח זמן.'}</p><small>לחיצה לסגירה</small></div>`)},
+/* too much */
+reason:v=>{reason=reason===v?null:v;render()},
+split:()=>{const e=$('#splitc');e&&e.scrollIntoView({behavior:'smooth'});setTimeout(()=>{const i=$('#tn')||$('#ts');i&&i.focus()},400)},
+tnew:()=>{const n=$('#tn').value.trim();if(!n)return;S.tasks=[{name:n,steps:[]}];save();render();setTimeout(()=>$('#ts')?.focus(),50)},
+tadd:()=>{const n=$('#ts').value.trim();if(!n)return;S.tasks[0].steps.push({t:n,d:false});save();render();setTimeout(()=>{$('#ts')?.focus()},50)},
+tstep:v=>{const s=S.tasks[0].steps[+v];s.d=!s.d;if(s.d)buzz(30);save();render()},
+tdel:v=>{S.tasks[0].steps.splice(+v,1);save();render()},
+tclear:()=>{S.tasks=[];save();render()},
+/* lab */
+next:()=>{slide++;render()},prev:()=>{slide=Math.max(0,slide-1);render()},
+unitdone:v=>{S.units[v]=1;save();location.hash=+v<10?'lab-'+(+v+1):'lab'},
+det:v=>{const[k,o]=v.split('|');detSel[k]=o;render()},
+state:v=>{stateSel=+v;render()},
+touch:v=>{const[k,o]=v.split('|');S.touch[k]=S.touch[k]===o?undefined:o;if(!S.touch[k])delete S.touch[k];save();render()},
+simb:k=>{if(k==='rest')sv.rest=Math.min(100,sv.rest+15);else sv[k]=Math.max(0,sv[k]-15);render()},
+spick:v=>{storyPick=+v;render()},snext:()=>{storyI=(storyI+1)%STORIES.length;storyPick=null;render()},
+msgadd:()=>{const n=$('#nm').value.trim();if(!n)return;S.msgs.push(n);save();render()},
+msgdel:v=>{S.msgs.splice(+v,1);save();render()},
+copytxt:v=>copy(v),
+/* strengths */
+str:v=>{S.str=S.str.includes(v)?S.str.filter(x=>x!==v):[...S.str,v];save();render()},
+wadd:k=>{const n=$('#wn').value.trim();if(!n)return;S.world[k].push(n);save();render();setTimeout(()=>$('#wn')?.focus(),50)},
+wdel:v=>{const[k,i]=v.split('|');S.world[k].splice(+i,1);save();render()},
+/* jokes */
+jans:()=>{jkShow=true;render()},jnext:()=>{jk++;jkShow=false;render()},
+jfav:()=>{const all=[...S.myJokes,...JOKES];const q=all[jk%all.length][0];S.jokeFav=S.jokeFav.includes(q)?S.jokeFav.filter(x=>x!==q):[...S.jokeFav,q];save();render()},
+jadd:()=>{const q=$('#jq').value.trim(),a=$('#ja').value.trim();if(!q)return;S.myJokes.unshift([q,a]);jk=0;jkShow=false;save();render();toast('נכנסה לחפיסה')},
+jdel:v=>{S.myJokes.splice(+v,1);jk=0;save();render()},
+/* social */
+soex:v=>{soEx=soEx.includes(v)?soEx.filter(x=>x!==v):[...soEx,v];render()},
+soac:v=>{soAc=soAc.includes(v)?soAc.filter(x=>x!==v):[...soAc,v];render()},
+socheck:()=>{soStage=1;render()},sonext:()=>{soI=(soI+1)%SOC.length;soEx=[];soAc=[];soStage=0;render();scrollTo(0,0)},
+/* talk */
+cstart:()=>{chatStart();render()},
+mark:()=>{chat={markView:true};mk={what:null,back:null};render()},
+mkw:v=>{mk.what=v;render()},mkb:v=>{mk.back=v;render()},
+mksave:()=>{S.events.push({what:mk.what&&mk.what!=='לא רוצה לסמן'?mk.what:'',back:mk.back||'',...stamp()});save();chat=null;toast('סומן');render()},
+edel:v=>{S.events.splice(+v,1);save();render()},
+cpick:v=>{chat.log.push(['me',v]);
+if(chat.wait==='intro'){if(v==='רק לסמן שקרה משהו'){A.mark();return}chat.i=0;chat.wait='step';chat.log.push(['bot',STEPS[0].q])}
+else if(chat.wait==='cont'){if(v==='לעצור כאן')finish();else{chat.i++;chat.wait='step';chat.log.push(['bot',STEPS[chat.i].q])}}
+else{const st=STEPS[chat.i];chat.p[st.k]=v;chat.log.push(['bot',st.r(v)]);
+if(st.k==='msg'){if(v==='כן'){const e=EV.find(x=>x[0]===chat.p.ev);const f=chat.p.feel&&!['לא יודע','כמה ביחד'].includes(chat.p.feel)?chat.p.feel:'הרבה דברים ביחד';const n=chat.p.need&&chat.p.need!=='לא יודע'?chat.p.need:'';
+chat.draft=`${e?`כשהיה לי רגע של ${e[0]}, `:'כשזה קרה, '}הרגשתי ${f}.${n?` הייתי צריך ${n}.`:''}${chat.p.wish&&chat.p.wish!=='לא יודע'?` בפעם הבאה הייתי רוצה ${chat.p.wish}.`:''}`}finish()}
+else if(chat.i<STEPS.length-1){chat.wait='cont';chat.log.push(['bot','להמשיך עוד צעד, או לעצור כאן?'])}else finish()}
+render();setTimeout(()=>scrollTo({top:document.body.scrollHeight,behavior:'smooth'}),30)},
+cend:()=>{chat=null;render()},
+/* tools & good */
+mom:v=>{S.moments.push({t:v,...stamp()});save();buzz(20);toast('נשמר באוסף');render()},
+gadd:()=>{const n=$('#gn').value.trim();if(!n)return;S.glim.push(n);save();render()},
+gdel:v=>{S.glim.splice(+v,1);save();render()},
+/* ideas */
+spark:()=>{let s;do{s=SPARK[Math.floor(Math.random()*SPARK.length)]}while(s===spark&&SPARK.length>1);spark=s;render()},
+iadd:()=>{const n=$('#in').value.trim();if(!n)return;S.ideas.unshift({n,p:$('#ip').value.trim(),w:$('#iw').value.trim(),s:'רעיון',...stamp()});save();render();toast('נשמר בתיק')},
+idel:v=>{S.ideas.splice(+v,1);save();render()},
+istat:v=>{const[i,s]=v.split('|');S.ideas[+i].s=s;save();render()},
+iprompt:v=>{const x=S.ideas[+v];copy(`בנה לי אפליקציה בשם "${x.n}".${x.p?` היא פותרת את הבעיה: ${x.p}.`:''}${x.w?` היא מיועדת ל: ${x.w}.`:''} שתעבוד בטלפון, בעברית, עם עיצוב פשוט וברור. תתחיל מגרסה קטנה עם הדבר הכי חשוב.`)},
+/* setup */
+exp:()=>copy(JSON.stringify(S)),
+impopen:()=>{$('#impbox').innerHTML=`<textarea id="imp" placeholder="להדביק כאן את טקסט הגיבוי" style="margin-top:10px"></textarea><button class="btn pr" data-a="imp" style="margin-top:8px">שחזור</button>`},
+imp:()=>{try{const d=JSON.parse($('#imp').value);if(typeof d!=='object'||!d)throw 0;S=Object.assign(JSON.parse(JSON.stringify(DEF)),d);for(const k in DEF.world)if(!Array.isArray(S.world[k]))S.world[k]=[];save();toast('שוחזר');render()}catch(e){toast('הטקסט לא נראה כמו גיבוי')}},
+wipe:()=>{const b=$('#impbox');b.innerHTML=`<div class="card"><p>למחוק את כל המידע במכשיר הזה? אי אפשר לבטל.</p><div class="row"><button class="btn" data-a="wipeok" style="color:#e58f7c">כן, למחוק</button><button class="btn gh" data-a="wipeno">ביטול</button></div></div>`;b.scrollIntoView({behavior:'smooth'})},
+wipeok:()=>{S=JSON.parse(JSON.stringify(DEF));save();toast('נמחק');location.hash='home'},
+wipeno:()=>{$('#impbox').innerHTML=''}
+};
+function finish(){chat.end=true;chat.wait=null;chat.log.push(['bot','תודה ששיתפת. אפשר לחזור לזה מתי שתרצה.']);
+const sum=['feel','need','ev'].map(k=>chat.p[k]).filter(x=>x&&!['לא יודע','לא רוצה לסמן','משהו אחר'].includes(x)).join(', ');
+if(sum){S.events.push({what:chat.p.ev&&EV.some(e=>e[0]===chat.p.ev)?chat.p.ev:'',back:'דיברנו',sum,...stamp()});save()}}
+
+/* ---------- render & events ---------- */
+const app=$('#app'),fab=$('#fab');
+function render(){
+const h=decodeURIComponent(location.hash.slice(1))||'home';let html;
+if(/^lab-\d+$/.test(h))html=unitView(+h.slice(4));
+else if(h.startsWith('world-'))html=worldView(h.slice(6));
+else html=(V[h]||V.home)();
+app.innerHTML=html;fab.hidden=h==='quiet'||h==='home';
+bindInputs()}
+function bindInputs(){
+const rp=$('#rp'),rl=$('#rl');
+if(rp){const upd=()=>{bat={p:+rp.value,l:+rl.value};S.lastBat=bat;save();$('#bp').style.height=bat.p+'%';$('#bl').style.height=bat.l+'%';$('#bpt').textContent=bat.p+'%';$('#blt').textContent=bat.l+'%';
+$('#batmsg').textContent=bat.l>bat.p?'העומס גדול מהכוח הזמין כרגע. זה לא אומר שמשהו לא בסדר בך. אפשר להקטין את העומס, לקבל עזרה או לטעון קצת את הסוללה.':'יש כרגע מספיק כוח. אפשר להתחיל בצעד קטן.'};
+rp.oninput=upd;rl.oninput=upd;upd()}
+document.querySelectorAll('[data-sim]').forEach(r=>r.onchange=r.oninput=()=>{sv[r.dataset.sim]=+r.value;const y=scrollY;render();scrollTo(0,y);const n=document.getElementById(r.id);n&&n.focus()});
+document.querySelectorAll('[data-path]').forEach(r=>r.oninput=()=>{S.path[r.dataset.path]=r.value;save()});
+const sn=$('#sn');if(sn)sn.oninput=()=>{S.name=sn.value;save()};
+const hc=$('#hc');if(hc)hc.oninput=()=>{S.helpCard=hc.value;save()};
+const ct=$('#ct');if(ct)ct.oninput=()=>{S.contacts=ct.value;save()};
+const enter={'#tn':'tnew','#ts':'tadd','#nm':'msgadd','#wn':'wadd','#gn':'gadd','#ja':'jadd','#iw':'iadd'};
+for(const s in enter){const e=$(s);if(e)e.onkeydown=ev=>{if(ev.key==='Enter'){ev.preventDefault();const b=document.querySelector(`[data-a="${enter[s]}"]`);A[enter[s]](b?.dataset.v)}}}}
+document.addEventListener('click',e=>{
+const g=e.target.closest('[data-go]');if(g){e.preventDefault();closeOv();if(g.dataset.go==='talk')chat=null;if(location.hash.slice(1)===g.dataset.go)render();else location.hash=g.dataset.go;return}
+const a=e.target.closest('[data-a]');if(a&&A[a.dataset.a]){e.preventDefault();A[a.dataset.a](a.dataset.v)}});
+addEventListener('hashchange',()=>{closeOv();if(location.hash!=='#talk'&&chat&&chat.markView)chat=null;render();scrollTo(0,0)});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!ov.hidden)closeOv()});
+render();
+try{if('serviceWorker' in navigator&&location.protocol==='https:'&&window.self===window.top)navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
+}
+</script>
+</body>
+</html>
