@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Ctrl Self</title>
-<meta name="claude:search" content="Ctrl Self is a Hebrew mobile web app for teens to get to know their body, brain and strengths. It has a quiet mode with big no-words message cards and body tools, a capacity battery, a short interactive brain lab, strength cards, jokes, social scenarios, a guided choice-based talk, an idea notebook and a short guided tour of its features. Dark navy screens with soft coloured tiles, installable to a phone home screen.">
+<meta name="claude:search" content="Ctrl Self is a Hebrew mobile web app for teens to get to know their body, brain and strengths. It has a quiet mode with big no-words message cards and body tools, a capacity battery, a short interactive brain lab, strength cards, jokes, social scenarios, a guided choice-based talk, an idea notebook and a short coach-mark tour that points at each home-screen button. Dark navy screens with soft coloured tiles, installable to a phone home screen.">
 <meta name="theme-color" content="#0f1a26">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -116,19 +116,22 @@ input[type=range]{width:100%;accent-color:var(--ac);height:36px}
 .toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ac);color:#0d2229;padding:10px 18px;border-radius:999px;font-weight:700;z-index:80;transition:opacity .3s}
 .joke{min-height:150px;display:grid;place-items:center;text-align:center;font-size:22px;font-weight:700;line-height:1.35}
 .ans{color:var(--warm);font-size:20px;text-align:center;min-height:30px}
-.tour{min-height:100%;display:flex;flex-direction:column;max-width:560px;margin:0 auto}
-.tour .tic{width:84px;height:84px;border-radius:24px;display:grid;place-items:center;margin:18px 0 14px}
-.tour .tic svg{width:44px;height:44px}
-.tour h2{font-size:30px}
-.tour ul{padding-inline-start:20px;margin:8px 0 14px}.tour li{margin:6px 0}
-.tour .tip{background:var(--sf);border-radius:14px;padding:12px 14px;font-size:15px;color:var(--mu)}
-.tour .nav{margin-top:auto;padding-top:20px;display:flex;gap:10px}
-.tour .nav .btn{flex:1}
+.tb{position:fixed;inset:0;z-index:70}
+.spot{position:fixed;z-index:71;border-radius:22px;box-shadow:0 0 0 3px var(--ac),0 0 0 9999px rgba(4,9,15,.8);pointer-events:none;transition:all .35s ease}
+.tipbox{position:fixed;z-index:72;left:16px;right:16px;max-width:420px;margin:0 auto;background:#f6f1e7;color:#14202c;border-radius:18px;padding:16px 16px 12px;box-shadow:0 10px 40px #000a;transition:top .35s ease}
+.tipbox::before{content:"";position:absolute;left:var(--ax,50%);width:18px;height:18px;background:#f6f1e7;transform:translateX(-50%) rotate(45deg);border-radius:3px}
+.tipbox.dn::before{top:-8px}.tipbox.up::before{bottom:-8px}.tipbox.mid::before{display:none}
+.tipbox h4{margin:0 0 4px;font-size:20px}.tipbox p{margin:0 0 6px;font-size:16px;line-height:1.45}
+.tipbox .hint{font-size:14px;color:#4c5d6c}
+.tipbox .tn{display:flex;align-items:center;gap:8px;margin-top:10px}
+.tipbox .tn .c{flex:1;font-size:13px;color:#4c5d6c}
+.tipbox .btn{min-height:44px;background:#e5ddcf;border:0;color:#14202c}.tipbox .btn.pr{background:#1f3d44;color:#fff}
+.tipbox .tx{position:absolute;top:6px;left:6px;width:40px;height:40px;border:0;background:none;color:#4c5d6c;display:grid;place-items:center}
 .dots{display:flex;gap:6px;justify-content:center;margin:14px 0 4px}
 .dots i{width:8px;height:8px;border-radius:50%;background:var(--ln)}.dots i.on{background:var(--ac);width:22px;border-radius:4px}
 .offer{display:flex;align-items:center;gap:12px;background:#1e3a40;border:1px solid #2f5d63;border-radius:18px;padding:12px 14px;margin:0 0 14px}
 .offer div{flex:1}
-@media(prefers-reduced-motion:reduce){.orb,.dotz i{animation:none}.cell i{transition:none}}
+@media(prefers-reduced-motion:reduce){.spot,.tipbox{transition:none}.orb,.dotz i{animation:none}.cell i{transition:none}}
 @media(max-width:380px){.big-msg{grid-template-columns:1fr}.tile{min-height:104px}}
 </style>
 </head>
@@ -554,36 +557,51 @@ function closeOv(){ov.hidden=true;ov.innerHTML='';document.body.style.overflow='
 let tmr=null,vib=null;
 function feelPicker(title){return `<h2>${title}</h2><p class="mu">כמה עומס יש בגוף עכשיו?</p><div class="feel">${FEEL.map((f,i)=>`<button data-a="feel" data-v="${i}"><i style="background:${f[1]}"></i>${f[0]}</button>`).join('')}</div><div style="height:16px"></div><button class="btn gh bl" data-a="close">דילוג</button>`}
 
-/* ---------- tour ---------- */
+/* ---------- tour (coach marks on the home screen) ---------- */
 const TOUR=[
-{i:'target',c:'#1f3d44',t:'ברוך הבא ל־Ctrl Self',p:'מעבדה אישית להכיר את הגוף, המוח והכוחות שלך.',l:['אין ציונים, אין מבחנים ואין חובות.','אפשר לדלג, להפסיק ולחזור מתי שרוצים.','כל מה שאתה שומר נשאר רק במכשיר הזה.'],tip:'הסיור לוקח בערך דקה. אפשר לסגור אותו בכל רגע.'},
-{i:'pause',c:'#35626a',t:'רגע של שקט',g:'quiet',p:'לרגעים שהכל נהיה יותר מדי. בלי שאלות ובלי צורך במילים.',l:['משפטים גדולים שאפשר פשוט להראות למישהו.','הפקעת: מסך כהה עם אור שנושם לאט.','כלים קצרים לגוף, וכרטיס "מה עוזר לי" למבוגר שלידך.'],tip:'הכפתור "רגע של שקט" נמצא בפינת כל מסך. כדאי להכיר אותו עכשיו, ברגע רגוע, כדי שיהיה מוכר כשצריך.'},
-{i:'battery',c:'#2a3d55',t:'זה נהיה יותר מדי',g:'toomuch',p:'כשמשימה מרגישה גדולה מדי.',l:['סוללה שמראה כוח מול עומס.','רעיונות לפי מה שקשה עכשיו.','מפרק משימות: מחלקים משימה לצעדים קטנים.'],tip:'הצעד הראשון צריך להיות קטן עד מצחיק.'},
-{i:'brain',c:'var(--b)',t:'מעבדת המוח',g:'lab',p:'עשר שאלות קצרות על איך הגוף והמוח עובדים.',l:['שלושת המצבים של מערכת העצבים.','Human Task Manager: סימולטור של משאבים ועומס.','ניסויים קטנים שמגלים מה מתאים לך.'],tip:'כל יחידה לוקחת כמה דקות. אין סדר חובה.'},
-{i:'gem',c:'var(--g)',t:'הכוחות שלי',g:'strengths',p:'לגלות מה יש בך.',l:['לבחור כוחות שאתה מזהה בעצמך.','מפת העולם שלי: אנשים, מקומות, חלומות ומה שמעניין אותך.'],tip:'המפה גדלה ככל שמוסיפים לה.'},
-{i:'compass',c:'#304a43',t:'ארגז הכלים שלי',g:'tools',p:'כל הכלים לגוף במקום אחד.',l:['אחרי כל כלי מסמנים אם עזר.','הכלים שעוזרים לך עולים לראש הרשימה.'],tip:'עם הזמן נבנית מפה אישית של מה שעוזר לך.'},
-{i:'chat',c:'var(--t)',t:'בוא נדבר',g:'talk',p:'שיחה עם כפתורי בחירה, בלי להקליד.',l:['לעבד משהו שקרה, צעד אחד בכל פעם.','או רק לסמן שקרה משהו, ולחזור לזה אחר כך.','אפשר לעצור בכל שלב.'],tip:'זו שיחה מוכנה מראש, לא בינה מלאכותית.'},
-{i:'users',c:'var(--s)',t:'המעבדה החברתית',g:'social',p:'תעלומות קטנות על איך אנשים מתנהגים.',l:['מוצאים כמה הסברים אפשריים למצב.','בודקים מה אפשר לעשות.'],tip:'אין כאן תשובה נכונה.'},
-{i:'sun',c:'#584a33',t:'דברים שעושים לי טוב',g:'good',p:'אוסף של רגעים טובים, בלי לכתוב.',l:['לחיצה אחת שומרת רגע טוב.','ספרייה של שירים, מקומות ואנשים שעושים לך טוב.'],tip:'לא חייב כל יום, ולא חייב משהו גדול.'},
-{i:'smile',c:'var(--p)',t:'משחקי מילים ורעיונות',g:'ideas',p:'מקום לכיף ולמחשבות חדשות.',l:['בדיחות אבא, ואפשר להוסיף בדיחות משלך.','תיק רעיונות לאפליקציות ופרויקטים.','כל רעיון אפשר להעתיק כפרומפט מוכן לבנייה.'],tip:'גם בדיחות וגם רעיונות שייכים לך.'},
-{i:'gear',c:'#2a3b50',t:'להתאים לעצמך',g:'setup',p:'בכפתור ההגדרות במסך הבית:',l:['לכתוב משפטים משלך ל"רגע של שקט".','למלא עם הורה את כרטיס "מה עוזר לי".','לגבות את המידע ולמצוא מספרי עזרה.'],tip:'זהו! אפשר לחזור לסיור מכפתור ה־? במסך הבית.'}];
-let tourI=0;
-function tourView(){const s=TOUR[tourI],last=tourI===TOUR.length-1;
-return `<div class="tour"><div class="top"><span class="mu sm">סיור · ${tourI+1} מתוך ${TOUR.length}</span><div class="sp"></div><button class="ib" data-a="tourend" aria-label="סגירת הסיור">${I('x')}</button></div>
-<div class="tic" style="background:${s.c}">${I(s.i)}</div><h2>${s.t}</h2><p style="font-size:18px">${s.p}</p>
-<ul>${s.l.map(x=>`<li>${x}</li>`).join('')}</ul><div class="tip">${s.tip}</div>
-${s.g?`<button class="btn bl" style="margin-top:12px" data-a="tourgo" data-v="${s.g}">לנסות עכשיו</button>`:''}
-<div class="dots">${TOUR.map((_,i)=>`<i class="${i===tourI?'on':''}"></i>`).join('')}</div>
-<div class="nav">${tourI?`<button class="btn gh" data-a="tourprev">הקודם</button>`:''}<button class="btn pr" data-a="${last?'tourend':'tournext'}">${last?'סיום':tourI?'הבא':'בוא נתחיל'}</button></div></div>`}
+{t:'ברוך הבא ל־Ctrl Self',p:'מעבדה אישית להכיר את הגוף, המוח והכוחות שלך. אין ציונים ואין חובות, וכל מה שנשמר נשאר רק במכשיר הזה.',h:'נעבור יחד על הכפתורים במסך. לוקח בערך דקה.'},
+{q:'a[href="#quiet"]',t:'רגע של שקט',p:'לרגעים שהכל נהיה יותר מדי. משפטים גדולים להראות למישהו, מסך "פקעת" שנושם לאט, וכלים קצרים לגוף.',h:'בשאר המסכים הוא מופיע ככפתור עגול בפינה. כדאי להכיר אותו עכשיו, ברגע רגוע.'},
+{q:'a[href="#toomuch"]',t:'זה נהיה יותר מדי',p:'סוללה שמראה כוח מול עומס, ומפרק שמחלק משימה גדולה לצעדים קטנים.',h:'הצעד הראשון צריך להיות קטן עד מצחיק.'},
+{q:'a[href="#strengths"]',t:'הכוחות שלי',p:'לבחור כוחות שאתה מזהה בעצמך, ולבנות את מפת העולם שלך: אנשים, מקומות, חלומות ומה שמעניין אותך.'},
+{q:'a[href="#lab"]',t:'מעבדת המוח',p:'עשר שאלות קצרות על איך הגוף והמוח עובדים, עם ניסויים וסימולטור של משאבים ועומס.',h:'אין סדר חובה ואין מבחנים.'},
+{q:'a[href="#jokes"]',t:'משחקי מילים',p:'חפיסת בדיחות אבא. אפשר להוסיף בדיחות משלך ולסמן מועדפות.'},
+{q:'a[href="#ideas"]',t:'רעיונות ויצירה',p:'תיק רעיונות לאפליקציות ופרויקטים. כל רעיון אפשר להעתיק כפרומפט מוכן לבנייה.'},
+{q:'a[href="#talk"]',t:'בוא נדבר',p:'שיחה עם כפתורי בחירה, בלי להקליד. אפשר לעבד משהו שקרה צעד אחד בכל פעם, או רק לסמן שקרה משהו.',h:'אפשר לעצור בכל שלב. זו שיחה מוכנה מראש, לא בינה מלאכותית.'},
+{q:'a[href="#social"]',t:'המעבדה החברתית',p:'תעלומות קטנות על אנשים: מוצאים כמה הסברים אפשריים למצב, ובודקים מה אפשר לעשות.',h:'אין כאן תשובה נכונה.'},
+{q:'a[href="#tools"]',t:'ארגז הכלים שלי',p:'כל הכלים לגוף. אחרי כל כלי מסמנים אם עזר, והכלים שעוזרים לך עולים למעלה.'},
+{q:'a[href="#good"]',t:'דברים שעושים לי טוב',p:'לחיצה אחת שומרת רגע טוב. ויש גם ספרייה של שירים, מקומות ואנשים שעושים לך טוב.'},
+{q:'.top [data-go="setup"]',t:'הגדרות והורים',p:'לכתוב משפטים משלך ל"רגע של שקט", למלא עם הורה את כרטיס "מה עוזר לי", ולגבות את המידע.'},
+{q:'.top [data-a="tour"]',t:'זהו!',p:'כאן אפשר להפעיל את הסיור שוב, מתי שתרצה.',h:'שיהיה בכיף.'}];
+let tourI=-1,tourEls=null;
+function tourStart(){S.tourSeen=1;save();
+if((location.hash.slice(1)||'home')!=='home'){location.hash='home';setTimeout(tourStart,80);return}
+render();tourI=0;
+if(!tourEls){const b=document.createElement('div');b.className='tb';const sp=document.createElement('div');sp.className='spot';const tp=document.createElement('div');tp.className='tipbox';tp.setAttribute('role','dialog');tp.setAttribute('aria-live','polite');document.body.append(b,sp,tp);tourEls={b,sp,tp}}
+tourShow()}
+function tourShow(){const st=TOUR[tourI],{sp,tp}=tourEls,last=tourI===TOUR.length-1;
+tp.innerHTML=`<button class="tx" data-a="tourend" aria-label="סגירת הסיור">${I('x')}</button><h4>${st.t}</h4><p>${st.p}</p>${st.h?`<div class="hint">${st.h}</div>`:''}
+<div class="tn"><span class="c">${tourI+1} מתוך ${TOUR.length}</span>${tourI?`<button class="btn" data-a="tourprev">הקודם</button>`:''}<button class="btn pr" data-a="${last?'tourend':'tournext'}">${last?'סיום':tourI?'הבא':'בוא נתחיל'}</button></div>`;
+const el=st.q&&document.querySelector(st.q);
+if(el){const r0=el.getBoundingClientRect();if(r0.top<70||r0.bottom>innerHeight-40)el.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}
+setTimeout(tourPlace,el?380:0);tp.querySelector('.pr').focus({preventScroll:true})}
+function tourPlace(){if(tourI<0||!tourEls)return;const st=TOUR[tourI],{sp,tp}=tourEls,el=st.q&&document.querySelector(st.q);
+if(!el){Object.assign(sp.style,{top:innerHeight/2+'px',left:innerWidth/2+'px',width:'0px',height:'0px'});tp.className='tipbox mid';tp.style.top=Math.max(16,(innerHeight-tp.offsetHeight)/2)+'px';return}
+const r=el.getBoundingClientRect(),pad=6;
+Object.assign(sp.style,{top:r.top-pad+'px',left:r.left-pad+'px',width:r.width+pad*2+'px',height:r.height+pad*2+'px'});
+const th=tp.offsetHeight,below=innerHeight-r.bottom,dn=below>th+30||below>r.top;
+tp.className='tipbox '+(dn?'dn':'up');
+let top=dn?r.bottom+pad+14:r.top-pad-14-th;top=Math.max(8,Math.min(innerHeight-th-8,top));tp.style.top=top+'px';
+const tr=tp.getBoundingClientRect();tp.style.setProperty('--ax',Math.max(24,Math.min(tr.width-24,r.left+r.width/2-tr.left))+'px')}
+function tourStop(){tourI=-1;if(tourEls){Object.values(tourEls).forEach(e=>e.remove());tourEls=null}render()}
+addEventListener('resize',()=>tourPlace());addEventListener('scroll',()=>tourPlace(),{passive:true});
 
 /* ---------- actions ---------- */
 const A={
-tour:()=>{tourI=0;openOv(tourView())},
-tournext:()=>{tourI=Math.min(TOUR.length-1,tourI+1);openOv(tourView());ov.scrollTop=0},
-tourprev:()=>{tourI=Math.max(0,tourI-1);openOv(tourView());ov.scrollTop=0},
-tourend:()=>{S.tourSeen=1;save();closeOv();render()},
+tour:()=>tourStart(),
+tournext:()=>{tourI=Math.min(TOUR.length-1,tourI+1);tourShow()},
+tourprev:()=>{tourI=Math.max(0,tourI-1);tourShow()},
+tourend:()=>tourStop(),
 tourno:()=>{S.tourSeen=1;save();render()},
-tourgo:v=>{S.tourSeen=1;save();closeOv();location.hash=v;setTimeout(()=>toast('אפשר לחזור לסיור מכפתור ה־? במסך הבית'),400)},
 show:v=>openOv(`<div class="show" data-a="close"><p>${esc(v)}</p><small>לחיצה לסגירה</small></div>`),
 helpcard:()=>openOv(`<div class="show" data-a="close" style="align-items:stretch;text-align:start"><div style="font-size:clamp(22px,6vw,32px);line-height:1.4;font-weight:700;white-space:pre-line">${esc(S.helpCard)}</div>${S.contacts?`<div style="margin-top:20px;font-size:18px;white-space:pre-line">${esc(S.contacts)}</div>`:''}<small style="margin-top:24px;text-align:center">לחיצה לסגירה</small></div>`),
 close:()=>closeOv(),
@@ -690,8 +708,8 @@ for(const s in enter){const e=$(s);if(e)e.onkeydown=ev=>{if(ev.key==='Enter'){ev
 document.addEventListener('click',e=>{
 const g=e.target.closest('[data-go]');if(g){e.preventDefault();closeOv();if(g.dataset.go==='talk')chat=null;if(location.hash.slice(1)===g.dataset.go)render();else location.hash=g.dataset.go;return}
 const a=e.target.closest('[data-a]');if(a&&A[a.dataset.a]){e.preventDefault();A[a.dataset.a](a.dataset.v)}});
-addEventListener('hashchange',()=>{closeOv();if(location.hash!=='#talk'&&chat&&chat.markView)chat=null;render();scrollTo(0,0)});
-addEventListener('keydown',e=>{if(e.key==='Escape'&&!ov.hidden)closeOv()});
+addEventListener('hashchange',()=>{if(tourI>=0&&(location.hash.slice(1)||'home')!=='home')tourStop();closeOv();if(location.hash!=='#talk'&&chat&&chat.markView)chat=null;render();scrollTo(0,0)});
+addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(tourI>=0)tourStop();else if(!ov.hidden)closeOv()});
 render();
 try{if('serviceWorker' in navigator&&location.protocol==='https:'&&window.self===window.top)navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
 }
